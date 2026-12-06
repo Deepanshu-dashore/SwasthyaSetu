@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation"
 import {
   Activity,
   Bot,
+  BookOpen,
   CalendarClock,
   ChevronRight,
   Droplets,
@@ -237,6 +238,23 @@ export function AppShell({
                   </SidebarMenuButton>
                   <SidebarMenuBadge className="bg-muted text-[10px] text-muted-foreground">
                     v2
+                  </SidebarMenuBadge>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    render={<Link href="/project-overview" />}
+                    isActive={isActive("/project-overview")}
+                    tooltip={t.nav.projectOverview}
+                    className={cn(
+                      isActive("/project-overview") &&
+                        "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
+                    )}
+                  >
+                    <BookOpen className="size-4" />
+                    <span>{t.nav.projectOverview}</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuBadge className="bg-[#E7F6F5] text-[10px] font-semibold text-[#0E6F6B]">
+                    Guide
                   </SidebarMenuBadge>
                 </SidebarMenuItem>
               </SidebarMenu>

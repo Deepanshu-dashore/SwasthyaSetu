@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { toast } from "@/components/ui/sonner"
 import {
   ArrowRight,
+  BookOpen,
   Bot,
   Droplets,
   FileText,
@@ -242,9 +243,17 @@ function AuthPortalInner({
           </Link>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href="/project-overview"
+              className="hidden items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
+            >
+              <BookOpen className="size-3.5 text-[#1769AA]" />
+              <span>{t.nav.projectOverview}</span>
+            </Link>
+
             <Badge
               variant="outline"
-              className="hidden border-[#16A6A1]/40 bg-[#E7F6F5] text-[11px] font-medium text-[#0E6F6B] sm:inline-flex"
+              className="hidden border-[#16A6A1]/40 bg-[#E7F6F5] text-[11px] font-medium text-[#0E6F6B] md:inline-flex"
             >
               {t.demoBadge}
             </Badge>
