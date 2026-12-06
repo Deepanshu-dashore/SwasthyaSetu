@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   Activity,
   Bot,
@@ -15,6 +15,7 @@ import {
   History,
   LayoutDashboard,
   ListChecks,
+  LogOut,
   Pill,
   QrCode,
   ShieldCheck,
@@ -68,7 +69,14 @@ export function AppShell({
   actions?: React.ReactNode
 }) {
   const pathname = usePathname()
+  const router = useRouter()
   const { language, setLanguage, t } = useLanguage()
+
+  async function handleSignOut() {
+    await fetch("/api/auth/logout", { method: "POST" })
+    router.push("/")
+    router.refresh()
+  }
 
   const groups: NavGroup[] = [
     {
@@ -125,7 +133,7 @@ export function AppShell({
   ]
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/"
+    if (href === "/dashboard") return pathname === "/dashboard"
     return pathname === href || pathname.startsWith(`${href}/`)
   }
 
@@ -133,7 +141,7 @@ export function AppShell({
     <SidebarProvider>
       <Sidebar collapsible="icon" className="border-r border-sidebar-border">
         <SidebarHeader className="border-b border-sidebar-border px-3 py-3">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/dashboard" className="flex items-center gap-2.5">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#1769AA] text-white">
               <HeartPulse className="size-5" />
             </div>
@@ -153,11 +161,11 @@ export function AppShell({
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  render={<Link href="/" />}
-                  isActive={isActive("/")}
+                  render={<Link href="/dashboard" />}
+                  isActive={isActive("/dashboard")}
                   tooltip={t.nav.dashboard}
                   className={cn(
-                    isActive("/") &&
+                    isActive("/dashboard") &&
                       "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
                   )}
                 >
@@ -265,7 +273,7 @@ export function AppShell({
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-sidebar-border p-3 group-data-[collapsible=icon]:hidden">
+        <SidebarFooter className="space-y-2 border-t border-sidebar-border p-3 group-data-[collapsible=icon]:hidden">
           <div className="rounded-lg border border-border bg-[#F5F8FC] p-2.5 dark:bg-muted/50">
             <div className="flex items-center gap-2">
               <div className="flex size-7 items-center justify-center rounded-full bg-[#1769AA]/10 text-xs font-semibold text-[#1769AA]">
@@ -288,6 +296,16 @@ export function AppShell({
               </Link>
             </div>
           </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={handleSignOut}
+            className="w-full justify-start gap-2 text-xs text-muted-foreground hover:text-foreground"
+          >
+            <LogOut className="size-3.5" />
+            <span>{language === "hi" ? "साइन आउट" : "Sign Out"}</span>
+          </Button>
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
@@ -381,7 +399,7 @@ export function AppShell({
           className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-card px-2 py-1.5 md:hidden"
         >
           {[
-            { href: "/", icon: LayoutDashboard, label: t.nav.dashboard },
+            { href: "/dashboard", icon: LayoutDashboard, label: t.nav.dashboard },
             { href: "/records", icon: FileText, label: t.nav.medicalRecords },
             { href: "/passport", icon: QrCode, label: "QR" },
             { href: "/assistant/reports", icon: Activity, label: "AI" },

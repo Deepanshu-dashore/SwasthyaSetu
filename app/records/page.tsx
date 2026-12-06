@@ -16,6 +16,8 @@ import {
   UploadCloud,
 } from "lucide-react"
 
+
+
 import { AppShell } from "@/components/app-shell"
 import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
@@ -107,7 +109,7 @@ export default function MedicalRecordsPage() {
       .then((data) => {
         if (active && data) setRecords(data.records || [])
       })
-      .catch(() => {})
+      .catch(() => { })
     return () => {
       active = false
     }
@@ -275,11 +277,10 @@ export default function MedicalRecordsPage() {
             <form onSubmit={handleSaveRecord} className="space-y-4">
               <div
                 {...getRootProps()}
-                className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors ${
-                  isDragActive
+                className={`cursor-pointer rounded-xl border-2 border-dashed p-5 text-center transition-colors ${isDragActive
                     ? "border-[#1769AA] bg-[#EEF5FC]"
                     : "border-border bg-[#F5F8FC] hover:border-[#1769AA]/60 dark:bg-muted/30"
-                }`}
+                  }`}
               >
                 <input {...getInputProps()} />
                 <UploadCloud className="mx-auto mb-2 size-7 text-[#1769AA]" />
