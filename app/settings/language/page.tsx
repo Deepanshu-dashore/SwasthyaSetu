@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/sonner"
 import { CheckCircle2, Globe } from "lucide-react"
 
 import { AppShell } from "@/components/app-shell"
