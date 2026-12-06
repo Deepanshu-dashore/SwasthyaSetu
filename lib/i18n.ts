@@ -1,0 +1,118 @@
+import type { LanguageCode } from "./types"
+
+export const translations = {
+  en: {
+    brandName: "SwasthyaSetu",
+    tagline: "Your Health. Your Records. Help When It Matters.",
+    subtitle: "Smart Healthcare. Connected Care.",
+    demoBadge: "Synthetic Demo Data Only",
+    nav: {
+      dashboard: "Dashboard",
+      myHealth: "My Health",
+      medicalRecords: "Medical Records",
+      healthHistory: "Health History",
+      healthPassport: "Health Passport",
+      aiAssistant: "AI Health Assistant",
+      reportExplainer: "Report Explainer",
+      medicineInfo: "Medicine Information",
+      emergencyAssistance: "Emergency Assistance",
+      bloodRequest: "Blood Request",
+      myRequests: "My Requests",
+      appointments: "Appointments",
+      settings: "Settings",
+      profile: "Profile",
+      language: "Language",
+      privacySecurity: "Privacy & Security",
+    },
+    common: {
+      viewPassport: "Open Health Passport",
+      uploadRecord: "Upload Record",
+      requestBlood: "Request Blood",
+      patientReported: "Patient-Reported",
+      clinicianVerified: "Clinician-Verified",
+      saveChanges: "Save Changes",
+      cancel: "Cancel",
+      loading: "Loading...",
+      languageLabel: "Language",
+      english: "English",
+      hindi: "हिन्दी (Hindi)",
+      disclaimerTitle: "Medical & AI Safety Notice",
+      disclaimerBody:
+        "SwasthyaSetu provides organizational and educational assistance only. AI outputs are not a medical diagnosis. Always consult a qualified physician for clinical decisions.",
+    },
+    dashboard: {
+      welcome: "Welcome back",
+      overviewSubtitle:
+        "Manage your medical records, emergency health passport, and connected care in one secure workspace.",
+      activePassport: "Emergency Health Passport",
+      recordsCount: "Stored Medical Records",
+      activeRequests: "Emergency Requests",
+      bloodAndAllergy: "Blood Group & Alerts",
+      vitalsTitle: "Health Indicators Trend",
+      vitalsSubtitle: "Sample longitudinal tracking from recent lab reports",
+      recentRecords: "Recent Medical Records",
+      recentAudit: "Recent Security & Access Log",
+      viewAll: "View all",
+    },
+  },
+  hi: {
+    brandName: "स्वास्थ्यसेतु",
+    tagline: "आपका स्वास्थ्य। आपके रिकॉर्ड। ज़रूरत के समय मदद।",
+    subtitle: "स्मार्ट हेल्थकेयर। कनेक्टेड केयर।",
+    demoBadge: "केवल सिंथेटिक डेमो डेटा",
+    nav: {
+      dashboard: "डैशबोर्ड",
+      myHealth: "मेरा स्वास्थ्य",
+      medicalRecords: "मेडिकल रिकॉर्ड",
+      healthHistory: "स्वास्थ्य इतिहास",
+      healthPassport: "हेल्थ पासपोर्ट",
+      aiAssistant: "AI स्वास्थ्य सहायक",
+      reportExplainer: "रिपोर्ट व्याख्याकार",
+      medicineInfo: "दवा की जानकारी",
+      emergencyAssistance: "आपातकालीन सहायता",
+      bloodRequest: "रक्त अनुरोध",
+      myRequests: "मेरे अनुरोध",
+      appointments: "अपॉइंटमेंट्स",
+      settings: "सेटिंग्स",
+      profile: "प्रोफ़ाइल",
+      language: "भाषा",
+      privacySecurity: "गोपनीयता और सुरक्षा",
+    },
+    common: {
+      viewPassport: "हेल्थ पासपोर्ट खोलें",
+      uploadRecord: "रिकॉर्ड अपलोड करें",
+      requestBlood: "रक्त अनुरोध करें",
+      patientReported: "रोगी द्वारा दर्ज",
+      clinicianVerified: "चिकित्सक द्वारा सत्यापित",
+      saveChanges: "बदलाव सहेजें",
+      cancel: "रद्द करें",
+      loading: "लोड हो रहा है...",
+      languageLabel: "भाषा",
+      english: "English (अंग्रेज़ी)",
+      hindi: "हिन्दी",
+      disclaimerTitle: "चिकित्सा एवं AI सुरक्षा सूचना",
+      disclaimerBody:
+        "स्वास्थ्यसेतु केवल दस्तावेज़ प्रबंधन और शैक्षिक जानकारी प्रदान करता है। AI विश्लेषण चिकित्सा निदान नहीं है। किसी भी उपचार के लिए योग्य डॉक्टर से परामर्श करें।",
+    },
+    dashboard: {
+      welcome: "वापसी पर स्वागत है",
+      overviewSubtitle:
+        "अपने मेडिकल रिकॉर्ड, इमरजेंसी हेल्थ पासपोर्ट और आपातकालीन सहायता को एक सुरक्षित स्थान पर प्रबंधित करें।",
+      activePassport: "इमरजेंसी हेल्थ पासपोर्ट",
+      recordsCount: "संग्रहीत मेडिकल रिकॉर्ड",
+      activeRequests: "आपातकालीन अनुरोध",
+      bloodAndAllergy: "ब्लड ग्रुप और एलर्जी चेतावनी",
+      vitalsTitle: "स्वास्थ्य संकेतकों की प्रवृत्ति",
+      vitalsSubtitle: "हाल की लैब रिपोर्ट से नमूना स्वास्थ्य ट्रेंड",
+      recentRecords: "हाल के मेडिकल रिकॉर्ड",
+      recentAudit: "हाल की सुरक्षा और एक्सेस गतिविधि",
+      viewAll: "सभी देखें",
+    },
+  },
+} as const
+
+export type TranslationDict = (typeof translations)[LanguageCode]
+
+export function getTranslations(lang: LanguageCode): TranslationDict {
+  return translations[lang] ?? translations.en
+}
