@@ -133,7 +133,7 @@ export default function BloodRequestPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="border-border bg-card shadow-xs lg:col-span-7">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-7">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <Droplets className="size-4 text-[#D92D20]" />

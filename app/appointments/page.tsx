@@ -79,7 +79,7 @@ export default function AppointmentsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="border-border bg-card shadow-xs lg:col-span-2">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <Stethoscope className="size-4 text-[#1769AA]" />

@@ -169,14 +169,14 @@ export default function MyEmergencyRequestsPage() {
                   {req.notes || "No additional notes provided."}
                 </p>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Select
                     value={req.status}
                     onValueChange={(val) => {
                       if (val) updateStatus(req.id, val as EmergencyStatus)
                     }}
                   >
-                    <SelectTrigger className="h-8 w-40 text-xs">
+                    <SelectTrigger className="h-8 w-full text-xs sm:w-40">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

@@ -168,7 +168,7 @@ function ReportExplainerInner() {
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-5">
+        <div className="min-w-0 space-y-4 lg:col-span-5">
           <Card className="border-border bg-card shadow-xs">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base font-semibold">
@@ -207,8 +207,8 @@ function ReportExplainerInner() {
                   </Select>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="col-span-2 space-y-1.5">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div className="space-y-1.5 sm:col-span-2">
                     <Label htmlFor="rep-title" className="text-xs">
                       Report Title
                     </Label>
@@ -312,7 +312,7 @@ function ReportExplainerInner() {
           </Card>
         </div>
 
-        <div className="space-y-4 lg:col-span-7">
+        <div className="min-w-0 space-y-4 lg:col-span-7">
           {activeAnalysis ? (
             <Card className="border-border bg-card shadow-xs">
               <CardHeader className="border-b border-border pb-4">

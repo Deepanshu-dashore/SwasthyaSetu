@@ -242,13 +242,14 @@ function AuthPortalInner({
             </div>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link
               href="/project-overview"
-              className="hidden items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:px-2.5"
             >
               <BookOpen className="size-3.5 text-[#1769AA]" />
-              <span>{t.nav.projectOverview}</span>
+              <span className="hidden sm:inline">{t.nav.projectOverview}</span>
+              <span className="sm:hidden">Guide</span>
             </Link>
 
             <Badge
@@ -563,7 +564,7 @@ function AuthPortalInner({
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2.5">
-              <form onSubmit={handleResponderVerify} className="flex gap-2">
+              <form onSubmit={handleResponderVerify} className="flex flex-col gap-2 sm:flex-row">
                 <Input
                   placeholder="Enter QR token (e.g., sws_demo_passport_v1_...)"
                   value={responderTokenInput}
@@ -572,7 +573,7 @@ function AuthPortalInner({
                 />
                 <Button
                   type="submit"
-                  className="shrink-0 bg-[#16A6A1] text-white hover:bg-[#16A6A1]/90"
+                  className="w-full shrink-0 bg-[#16A6A1] text-white hover:bg-[#16A6A1]/90 sm:w-auto"
                 >
                   Verify QR
                 </Button>

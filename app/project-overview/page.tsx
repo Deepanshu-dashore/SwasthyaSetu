@@ -512,14 +512,14 @@ export default function ProjectOverviewPage() {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="demo-walkthrough">
-            <TabsList>
-              <TabsTrigger value="demo-walkthrough">
+            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1">
+              <TabsTrigger value="demo-walkthrough" className="flex-initial px-3 py-1.5 text-xs">
                 Live Demo Walkthrough ({completedCount}/{DEMO_CHECKLIST.length})
               </TabsTrigger>
-              <TabsTrigger value="next-steps">
+              <TabsTrigger value="next-steps" className="flex-initial px-3 py-1.5 text-xs">
                 What to Configure Next (Production)
               </TabsTrigger>
-              <TabsTrigger value="risks-api">
+              <TabsTrigger value="risks-api" className="flex-initial px-3 py-1.5 text-xs">
                 Risk Mitigations & APIs
               </TabsTrigger>
             </TabsList>

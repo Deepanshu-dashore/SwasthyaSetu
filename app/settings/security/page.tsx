@@ -128,7 +128,7 @@ export default function SecuritySettingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border bg-card shadow-xs lg:col-span-2">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-base font-semibold">
               Full Security & Access Audit Log ({auditLogs.length})

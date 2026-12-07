@@ -234,9 +234,9 @@ export default function HealthPassportPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Digital Emergency Health Card + QR */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="min-w-0 space-y-4 lg:col-span-7">
           <Card className="overflow-hidden border-border bg-card shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1769AA] px-5 py-4 text-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1769AA] px-4 py-4 text-white sm:px-5">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="size-5" />
                 <div>
@@ -263,7 +263,7 @@ export default function HealthPassportPage() {
               </div>
             </div>
 
-            <CardContent className="grid gap-5 p-5 sm:grid-cols-3">
+            <CardContent className="grid gap-5 p-4 sm:grid-cols-3 sm:p-5">
               <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-[#F5F8FC] p-4 dark:bg-muted/30">
                 <QrCodePreview
                   value={qrPayload}
@@ -356,7 +356,7 @@ export default function HealthPassportPage() {
                       {profile?.contacts.map((c) => (
                         <div
                           key={c.id}
-                          className="flex items-center justify-between rounded-md bg-[#F5F8FC] px-2.5 py-1.5 dark:bg-muted/30"
+                          className="flex flex-col gap-1 rounded-md bg-[#F5F8FC] px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between dark:bg-muted/30"
                         >
                           <span className="font-medium text-foreground">
                             {c.name} ({c.relationship})
@@ -388,7 +388,7 @@ export default function HealthPassportPage() {
         </div>
 
         {/* Right: Controls (Sharing Scope, Expiry, PIN, Rotate/Revoke) */}
-        <div className="space-y-4 lg:col-span-5">
+        <div className="min-w-0 space-y-4 lg:col-span-5">
           <Card className="border-border bg-card shadow-xs">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base font-semibold">
@@ -404,7 +404,7 @@ export default function HealthPassportPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="pin-input" className="text-xs">
                     Responder PIN (4 digits)
@@ -449,7 +449,7 @@ export default function HealthPassportPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Button
                   type="button"
                   disabled={busy}

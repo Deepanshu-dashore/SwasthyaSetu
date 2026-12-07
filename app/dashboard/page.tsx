@@ -266,7 +266,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="border-border bg-card shadow-xs lg:col-span-2">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-2">
           <CardHeader className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <CardTitle className="flex items-center gap-2 text-base font-semibold">

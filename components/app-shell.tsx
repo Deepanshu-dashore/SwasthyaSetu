@@ -328,9 +328,9 @@ export function AppShell({
         <SidebarRail />
       </Sidebar>
 
-      <SidebarInset className="flex min-h-screen flex-col bg-background pb-16 md:pb-0">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-card/95 px-4 backdrop-blur-xs md:px-6">
-          <div className="flex min-w-0 items-center gap-2.5">
+      <SidebarInset className="flex min-h-screen min-w-0 flex-col overflow-x-hidden bg-background pb-20 md:pb-0">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-card/95 px-3 backdrop-blur-xs sm:px-4 md:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <SidebarTrigger className="-ml-1" />
             <div className="hidden h-5 w-px bg-border sm:block" />
             <div className="min-w-0">
@@ -398,7 +398,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-4 md:p-6">
+        <main className="mx-auto w-full max-w-7xl min-w-0 flex-1 space-y-5 p-3 sm:space-y-6 sm:p-4 md:p-6">
           {(pageSubtitle || actions) && (
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               {pageSubtitle ? (
@@ -414,7 +414,7 @@ export function AppShell({
 
         <nav
           aria-label="Mobile quick navigation"
-          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-card px-2 py-1.5 md:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-card/95 px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-xs md:hidden"
         >
           {[
             { href: "/dashboard", icon: LayoutDashboard, label: t.nav.dashboard },
@@ -429,7 +429,7 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 rounded-md px-2 py-1 text-[10px] font-medium transition-colors",
+                  "flex min-h-11 min-w-12 flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[10px] font-medium transition-colors",
                   active ? "text-[#1769AA]" : "text-muted-foreground"
                 )}
               >

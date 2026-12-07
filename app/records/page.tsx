@@ -261,7 +261,7 @@ export default function MedicalRecordsPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <Card className="border-border bg-card shadow-xs lg:col-span-2">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <UploadCloud className="size-4 text-[#1769AA]" />
@@ -326,7 +326,7 @@ export default function MedicalRecordsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label className="text-xs">
                     {language === "hi" ? "श्रेणी" : "Category"}
@@ -425,7 +425,7 @@ export default function MedicalRecordsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border bg-card shadow-xs lg:col-span-3">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-3">
           <CardHeader className="space-y-3">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
@@ -489,7 +489,7 @@ export default function MedicalRecordsPage() {
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <FileText className="size-4 shrink-0 text-[#1769AA]" />
-                      <h3 className="truncate text-sm font-semibold text-foreground">
+                      <h3 className="min-w-0 break-words text-sm font-semibold text-foreground">
                         {rec.title}
                       </h3>
                       <Badge variant="secondary" className="text-[10px]">
@@ -567,20 +567,20 @@ export default function MedicalRecordsPage() {
                   </pre>
                 </div>
 
-                <div className="flex items-center justify-between pt-2">
+                <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <Button
                     type="button"
                     size="sm"
                     variant="destructive"
                     onClick={() => handleDeleteRecord(selectedRecord.id)}
-                    className="gap-1"
+                    className="w-full gap-1 sm:w-auto"
                   >
                     <Trash2 className="size-3.5" />
                     Delete Record
                   </Button>
                   <Link
                     href={`/assistant/reports?recordId=${selectedRecord.id}`}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1769AA] px-3 text-xs font-medium text-white hover:bg-[#1769AA]/90"
+                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#1769AA] px-3 text-xs font-medium text-white hover:bg-[#1769AA]/90 sm:w-auto"
                   >
                     <Bot className="size-3.5" />
                     Open in AI Report Explainer

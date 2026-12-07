@@ -142,7 +142,7 @@ export default function ProfileSettingsPage() {
       }
     >
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="border-border bg-card shadow-xs lg:col-span-7">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-7">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <UserCircle className="size-4 text-[#1769AA]" />
@@ -247,7 +247,7 @@ export default function ProfileSettingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border bg-card shadow-xs lg:col-span-5">
+        <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <Phone className="size-4 text-[#16A6A1]" />
@@ -259,7 +259,7 @@ export default function ProfileSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <form onSubmit={addContact} className="space-y-2">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Input
                   placeholder="Contact Name"
                   value={ecName}
@@ -271,13 +271,13 @@ export default function ProfileSettingsPage() {
                   onChange={(e) => setEcRelation(e.target.value)}
                 />
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
                   placeholder="Phone (+91 ...)"
                   value={ecPhone}
                   onChange={(e) => setEcPhone(e.target.value)}
                 />
-                <Button type="submit" className="bg-[#1769AA] text-white">
+                <Button type="submit" className="w-full bg-[#1769AA] text-white sm:w-auto">
                   <Plus className="mr-1 size-4" />
                   Add
                 </Button>

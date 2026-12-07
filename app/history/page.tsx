@@ -184,7 +184,7 @@ export default function HealthHistoryPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-border bg-card shadow-xs">
+        <Card className="min-w-0 border-border bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <AlertTriangle className="size-4 text-amber-600" />
@@ -276,7 +276,7 @@ export default function HealthHistoryPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border bg-card shadow-xs">
+        <Card className="min-w-0 border-border bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <Stethoscope className="size-4 text-[#1769AA]" />
@@ -289,23 +289,25 @@ export default function HealthHistoryPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={addCondition} className="flex gap-2">
+            <form onSubmit={addCondition} className="flex flex-col gap-2 sm:flex-row">
               <Input
                 placeholder="Condition name (e.g., Hypertension)"
                 value={newCondition}
                 onChange={(e) => setNewCondition(e.target.value)}
                 className="flex-1"
               />
-              <Input
-                placeholder="Year"
-                value={newYear}
-                onChange={(e) => setNewYear(e.target.value)}
-                className="w-20"
-              />
-              <Button type="submit" className="bg-[#1769AA] text-white">
-                <Plus className="mr-1 size-4" />
-                Add
-              </Button>
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Year"
+                  value={newYear}
+                  onChange={(e) => setNewYear(e.target.value)}
+                  className="w-24 sm:w-20"
+                />
+                <Button type="submit" className="flex-1 bg-[#1769AA] text-white sm:flex-initial">
+                  <Plus className="mr-1 size-4" />
+                  Add
+                </Button>
+              </div>
             </form>
 
             <div className="space-y-2">
@@ -352,7 +354,7 @@ export default function HealthHistoryPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-border bg-card shadow-xs">
+        <Card className="min-w-0 border-border bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <Pill className="size-4 text-[#16A6A1]" />
@@ -432,7 +434,7 @@ export default function HealthHistoryPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border bg-card shadow-xs">
+        <Card className="min-w-0 border-border bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
               <HeartPulse className="size-4 text-[#1769AA]" />
