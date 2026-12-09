@@ -252,13 +252,6 @@ function AuthPortalInner({
               <span className="sm:hidden">Guide</span>
             </Link>
 
-            <Badge
-              variant="outline"
-              className="hidden border-[#16A6A1]/40 bg-[#E7F6F5] text-[11px] font-medium text-[#0E6F6B] md:inline-flex"
-            >
-              {t.demoBadge}
-            </Badge>
-
             <div
               className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5"
               role="group"
@@ -341,8 +334,8 @@ function AuthPortalInner({
               </p>
               <p className="text-muted-foreground">
                 {language === "hi"
-                  ? "इस डेमो में केवल सिंथेटिक रोगी डेटा का उपयोग किया गया है। पासवर्ड प्रोफ़ाइल तालिका में संग्रहीत नहीं होते और QR कोड में केवल अस्थायी टोकन होता है।"
-                  : "This demonstration uses synthetic patient data only—no real medical records. Passwords are never stored in profile tables and QR tokens are SHA-256 hashed."}
+                  ? "केवल डेमो डेटा उपयोग किया गया है। पासवर्ड प्रोफ़ाइल में संग्रहीत नहीं होते और QR टोकन SHA-256 से सुरक्षित हैं।"
+                  : "Uses demo data only. Passwords are never stored in profile tables and QR tokens are SHA-256 hashed."}
               </p>
             </div>
           </div>
@@ -391,8 +384,8 @@ function AuthPortalInner({
               </CardTitle>
               <CardDescription className="text-xs">
                 {language === "hi"
-                  ? "अपने खाते से लॉग इन करें या एक क्लिक में डेमो रोगी डैशबोर्ड आज़माएं।"
-                  : "Sign in with demo credentials, create a synthetic patient profile, or enter in one click."}
+                  ? "अपने खाते से लॉग इन करें या एक क्लिक में डेमो आज़माएं।"
+                  : "Sign in, create an account, or enter with one-click demo."}
               </CardDescription>
             </CardHeader>
 
@@ -475,7 +468,7 @@ function AuthPortalInner({
                   <form onSubmit={handleRegister} className="space-y-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="reg-name" className="text-xs">
-                        Full Name (Synthetic Demo)
+                        Full Name
                       </Label>
                       <Input
                         id="reg-name"

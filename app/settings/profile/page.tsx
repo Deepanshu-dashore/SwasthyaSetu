@@ -137,8 +137,8 @@ export default function ProfileSettingsPage() {
       pageTitle={t.nav.profile}
       pageSubtitle={
         language === "hi"
-          ? "रोगी प्रोफ़ाइल, ब्लड ग्रुप और अधिकृत आपातकालीन संपर्क प्रबंधित करें।"
-          : "Manage your synthetic demo patient profile, blood group, and authorized emergency contacts."
+          ? "रोगी प्रोफ़ाइल, ब्लड ग्रुप और आपातकालीन संपर्क प्रबंधित करें।"
+          : "Manage your profile, blood group, and emergency contacts."
       }
     >
       <div className="grid gap-6 lg:grid-cols-12">
@@ -149,7 +149,7 @@ export default function ProfileSettingsPage() {
               Patient Profile Details
             </CardTitle>
             <CardDescription className="text-xs">
-              Used for your Emergency Health Passport and coordination requests.
+              Shared on your Emergency Health Passport.
             </CardDescription>
           </CardHeader>
           <CardContent>

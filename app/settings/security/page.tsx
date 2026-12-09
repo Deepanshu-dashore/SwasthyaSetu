@@ -5,7 +5,6 @@ import { toast } from "@/components/ui/sonner"
 import { Lock, ShieldCheck } from "lucide-react"
 
 import { AppShell } from "@/components/app-shell"
-import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -77,15 +76,10 @@ export default function SecuritySettingsPage() {
       pageTitle={t.nav.privacySecurity}
       pageSubtitle={
         language === "hi"
-          ? "AI सहमति, टोकन सुरक्षा नियंत्रण और संपूर्ण एक्सेस ऑडिट लॉग।"
-          : "Manage explicit AI consent, review data safeguards, and inspect the full security audit log."
+          ? "AI सहमति, सुरक्षा नियंत्रण और एक्सेस लॉग देखें।"
+          : "Manage AI consent and review security access logs."
       }
     >
-      <SafetyBanner
-        title="Privacy-by-Design Architecture"
-        message="Passwords are never stored in patient profile tables; QR tokens are SHA-256 hashed before storage; sensitive medical record text is excluded from application audit logs; demo uses synthetic patient data only."
-      />
-
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="border-border bg-card shadow-xs">
           <CardHeader>
@@ -134,7 +128,7 @@ export default function SecuritySettingsPage() {
               Full Security & Access Audit Log ({auditLogs.length})
             </CardTitle>
             <CardDescription className="text-xs">
-              Chronological record of profile updates, consent changes, record access, and QR passport scans.
+              Recent profile updates, consent changes, and QR scans.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">

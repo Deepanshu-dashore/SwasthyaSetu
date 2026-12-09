@@ -25,7 +25,6 @@ import {
 
 import { AppShell } from "@/components/app-shell"
 import { QrCodePreview } from "@/components/qr-code-preview"
-import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -153,8 +152,6 @@ export default function DashboardPage() {
         </>
       }
     >
-      <SafetyBanner />
-
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="border-border bg-card shadow-xs">
           <CardHeader className="pb-2">
@@ -177,9 +174,7 @@ export default function DashboardPage() {
           <CardContent>
             <p className="text-xs text-muted-foreground">
               {profile?.allergies.length ?? 0}{" "}
-              {language === "hi"
-                ? "दर्ज एलर्जी (जैसे Penicillin)"
-                : "reported allergies (Penicillin alert)"}
+              {language === "hi" ? "दर्ज एलर्जी" : "reported allergies"}
             </p>
           </CardContent>
         </Card>

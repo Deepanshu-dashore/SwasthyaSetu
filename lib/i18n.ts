@@ -5,7 +5,7 @@ export const translations = {
     brandName: "SwasthyaSetu",
     tagline: "Your Health. Your Records. Help When It Matters.",
     subtitle: "Smart Healthcare. Connected Care.",
-    demoBadge: "Synthetic Demo Data Only",
+    demoBadge: "Demo Profile",
     nav: {
       dashboard: "Dashboard",
       myHealth: "My Health",
@@ -39,18 +39,17 @@ export const translations = {
       hindi: "हिन्दी (Hindi)",
       disclaimerTitle: "Medical & AI Safety Notice",
       disclaimerBody:
-        "SwasthyaSetu provides organizational and educational assistance only. AI outputs are not a medical diagnosis. Always consult a qualified physician for clinical decisions.",
+        "Educational and organizational tool only — not a medical diagnosis. Consult a qualified doctor for clinical decisions.",
     },
     dashboard: {
       welcome: "Welcome back",
-      overviewSubtitle:
-        "Manage your medical records, emergency health passport, and connected care in one secure workspace.",
+      overviewSubtitle: "Your records, emergency passport, and alerts at a glance.",
       activePassport: "Emergency Health Passport",
       recordsCount: "Stored Medical Records",
       activeRequests: "Emergency Requests",
       bloodAndAllergy: "Blood Group & Alerts",
       vitalsTitle: "Health Indicators Trend",
-      vitalsSubtitle: "Sample longitudinal tracking from recent lab reports",
+      vitalsSubtitle: "Recent lab & vitals trend",
       recentRecords: "Recent Medical Records",
       recentAudit: "Recent Security & Access Log",
       viewAll: "View all",
@@ -60,7 +59,7 @@ export const translations = {
     brandName: "स्वास्थ्यसेतु",
     tagline: "आपका स्वास्थ्य। आपके रिकॉर्ड। ज़रूरत के समय मदद।",
     subtitle: "स्मार्ट हेल्थकेयर। कनेक्टेड केयर।",
-    demoBadge: "केवल सिंथेटिक डेमो डेटा",
+    demoBadge: "डेमो प्रोफ़ाइल",
     nav: {
       dashboard: "डैशबोर्ड",
       myHealth: "मेरा स्वास्थ्य",
@@ -94,18 +93,17 @@ export const translations = {
       hindi: "हिन्दी",
       disclaimerTitle: "चिकित्सा एवं AI सुरक्षा सूचना",
       disclaimerBody:
-        "स्वास्थ्यसेतु केवल दस्तावेज़ प्रबंधन और शैक्षिक जानकारी प्रदान करता है। AI विश्लेषण चिकित्सा निदान नहीं है। किसी भी उपचार के लिए योग्य डॉक्टर से परामर्श करें।",
+        "स्वास्थ्यसेतु केवल दस्तावेज़ प्रबंधन और शैक्षिक जानकारी के लिए है—यह चिकित्सा निदान नहीं है। उपचार के लिए योग्य डॉक्टर से परामर्श करें।",
     },
     dashboard: {
       welcome: "वापसी पर स्वागत है",
-      overviewSubtitle:
-        "अपने मेडिकल रिकॉर्ड, इमरजेंसी हेल्थ पासपोर्ट और आपातकालीन सहायता को एक सुरक्षित स्थान पर प्रबंधित करें।",
+      overviewSubtitle: "मेडिकल रिकॉर्ड, हेल्थ पासपोर्ट और अलर्ट एक नज़र में।",
       activePassport: "इमरजेंसी हेल्थ पासपोर्ट",
       recordsCount: "संग्रहीत मेडिकल रिकॉर्ड",
       activeRequests: "आपातकालीन अनुरोध",
       bloodAndAllergy: "ब्लड ग्रुप और एलर्जी चेतावनी",
       vitalsTitle: "स्वास्थ्य संकेतकों की प्रवृत्ति",
-      vitalsSubtitle: "हाल की लैब रिपोर्ट से नमूना स्वास्थ्य ट्रेंड",
+      vitalsSubtitle: "हाल के स्वास्थ्य संकेतकों का ट्रेंड",
       recentRecords: "हाल के मेडिकल रिकॉर्ड",
       recentAudit: "हाल की सुरक्षा और एक्सेस गतिविधि",
       viewAll: "सभी देखें",

@@ -16,7 +16,6 @@ import {
 
 import { AppShell } from "@/components/app-shell"
 import { QrCodePreview } from "@/components/qr-code-preview"
-import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -202,8 +201,8 @@ export default function HealthPassportPage() {
       pageTitle={t.nav.healthPassport}
       pageSubtitle={
         language === "hi"
-          ? "आपातकालीन मेडिकल कार्ड और नियंत्रण योग्य QR टोकन—QR में कोई निजी डेटा संग्रहीत नहीं होता।"
-          : "Signature Emergency Health Card with revocable QR token, separate responder verification, and audit logging."
+          ? "रद्द करने योग्य QR टोकन और पिन सत्यापन के साथ इमरजेंसी हेल्थ कार्ड।"
+          : "Emergency Health Card with revocable QR token and PIN gate."
       }
       actions={
         isActive ? (
@@ -219,19 +218,6 @@ export default function HealthPassportPage() {
         ) : null
       }
     >
-      <SafetyBanner
-        title={
-          language === "hi"
-            ? "QR सुरक्षा एवं सत्यापन नीति"
-            : "QR Token Security & Clinical Accuracy Notice"
-        }
-        message={
-          language === "hi"
-            ? "QR कोड में केवल एक अस्थायी, रद्द करने योग्य टोकन URL होता है (कोई मेडिकल डेटा नहीं)। डेटा देखने से पहले 4-अंकीय पिन या लॉग किया गया आपातकालीन सत्यापन आवश्यक है।"
-            : "No medical data is stored inside the QR code itself—only an unguessable revocable URL whose SHA-256 hash is stored server-side. Blood group and allergies are labeled Patient-Reported or Clinician-Verified."
-        }
-      />
-
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Digital Emergency Health Card + QR */}
         <div className="min-w-0 space-y-4 lg:col-span-7">
@@ -399,8 +385,8 @@ export default function HealthPassportPage() {
               </CardTitle>
               <CardDescription className="text-xs">
                 {language === "hi"
-                  ? "टोकन की समय-सीमा बदलें, नया QR बनाएं या तुरंत रद्द करें।"
-                  : "Rotate unguessable token, set expiry, or revoke access instantly."}
+                  ? "पिन, अवधि या QR एक्सेस नियंत्रित करें।"
+                  : "Manage PIN, expiry, or revoke QR access."}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -488,7 +474,7 @@ export default function HealthPassportPage() {
                   : "Patient-Controlled Sharing Scope"}
               </CardTitle>
               <CardDescription className="text-xs">
-                Choose exactly which fields emergency responders can view after verification.
+                Select fields visible to verified responders.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -526,7 +512,7 @@ export default function HealthPassportPage() {
               : "Health Passport Access & Audit Log"}
           </CardTitle>
           <CardDescription className="text-xs">
-            Every QR generation, verified responder access, failed PIN attempt, and revocation is recorded.
+            Recent QR generations, scans, and revocations.
           </CardDescription>
         </CardHeader>
         <CardContent>

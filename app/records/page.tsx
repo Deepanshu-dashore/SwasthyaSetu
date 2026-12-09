@@ -19,7 +19,6 @@ import {
 
 
 import { AppShell } from "@/components/app-shell"
-import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -291,19 +290,10 @@ export default function MedicalRecordsPage() {
       pageTitle={t.nav.medicalRecords}
       pageSubtitle={
         language === "hi"
-          ? "प्रिस्क्रिप्शन, लैब रिपोर्ट और डिस्चार्ज समरी अपलोड करें—सहेजने से पहले OCR पाठ की पुष्टि अनिवार्य है।"
-          : "Upload prescriptions, lab reports, and summaries. Private storage with mandatory OCR text confirmation."
+          ? "मेडिकल दस्तावेज़ अपलोड करें और OCR पाठ की पुष्टि करें।"
+          : "Upload, review OCR text, and store medical documents."
       }
     >
-      <SafetyBanner
-        title={language === "hi" ? "OCR सटीकता और गोपनीयता सुरक्षा" : "OCR Accuracy & Private Storage"}
-        message={
-          language === "hi"
-            ? "OCR में त्रुटियां हो सकती हैं—सहेजने से पहले निकाले गए पाठ की समीक्षा और पुष्टि करें। दस्तावेज़ सार्वजनिक URL पर साझा नहीं किए जाते।"
-            : "Automated OCR can misread handwriting or lab units. Always review and confirm extracted text before saving. Files use private bucket paths and short-lived signed access."
-        }
-      />
-
       <div className="grid gap-6 lg:grid-cols-5">
         <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-2">
           <CardHeader>
@@ -313,8 +303,8 @@ export default function MedicalRecordsPage() {
             </CardTitle>
             <CardDescription className="text-xs">
               {language === "hi"
-                ? "फ़ाइल चुनें या त्वरित डेमो के लिए नमूना रिपोर्ट लोड करें।"
-                : "Drag and drop a PDF/image or load a synthetic sample report."}
+                ? "फ़ाइल चुनें या नमूना रिपोर्ट लोड करें।"
+                : "Drop a file or load a sample preset."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -337,8 +327,8 @@ export default function MedicalRecordsPage() {
                 </p>
                 <p className="mt-1 text-[11px] text-muted-foreground">
                   {language === "hi"
-                    ? "निजी बकेट सिमुलेशन • कोई सार्वजनिक लिंक नहीं"
-                    : "Private bucket storage • No public URL exposure"}
+                    ? "PDF, JPG, PNG या TXT फ़ाइलें"
+                    : "PDF, JPG, PNG, or TXT"}
                 </p>
               </div>
 
@@ -421,16 +411,9 @@ export default function MedicalRecordsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="rec-ocr" className="text-xs">
-                    {language === "hi"
-                      ? "निकाला गया OCR पाठ (समीक्षा व संपादन करें)"
-                      : "Extracted OCR Text (Review & Edit)"}
-                  </Label>
-                  <Badge variant="outline" className="text-[10px]">
-                    Step 2: Confirm
-                  </Badge>
-                </div>
+                <Label htmlFor="rec-ocr" className="text-xs">
+                  {language === "hi" ? "निकाला गया OCR पाठ" : "Extracted OCR Text"}
+                </Label>
                 <Textarea
                   id="rec-ocr"
                   rows={5}
@@ -448,8 +431,8 @@ export default function MedicalRecordsPage() {
                 />
                 <span className="leading-snug text-foreground">
                   {language === "hi"
-                    ? "मैंने OCR से निकाले गए पाठ की समीक्षा की है और पुष्टि करता/करती हूँ कि यह दस्तावेज़ से मेल खाता है।"
-                    : "I have reviewed the OCR-extracted text and confirm its accuracy before saving."}
+                    ? "मैं पुष्टि करता/करती हूँ कि निकाला गया OCR पाठ दस्तावेज़ से मेल खाता है।"
+                    : "I confirm the extracted OCR text matches the document."}
                 </span>
               </label>
 
@@ -478,7 +461,7 @@ export default function MedicalRecordsPage() {
                 </CardTitle>
                 <CardDescription className="text-xs">
                   {filteredRecords.length}{" "}
-                  {language === "hi" ? "दस्तावेज़ मिले" : "document(s) organized by date"}
+                  {language === "hi" ? "रिकॉर्ड" : "record(s)"}
                 </CardDescription>
               </div>
               <div className="relative w-full sm:w-56">

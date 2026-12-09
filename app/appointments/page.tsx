@@ -58,26 +58,10 @@ export default function AppointmentsPage() {
       pageTitle={t.nav.appointments}
       pageSubtitle={
         language === "hi"
-          ? "मॉड्यूल 5 — भविष्य विस्तार पूर्वावलोकन (MVP दायरे से बाहर, रोडमैप में शामिल)।"
-          : "Module 5 — Healthcare Access (Future Expansion Preview protecting MVP scope)."
+          ? "डॉक्टर खोज और अस्पताल निर्देशिका (आगामी सुविधा)।"
+          : "Doctor discovery and hospital directory (Phase 2 preview)."
       }
     >
-      <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#1769AA]/25 bg-[#EEF5FC] p-4 sm:flex-row sm:items-center dark:bg-sky-950/30">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Badge className="bg-[#1769AA] text-white">
-              Module 5 • Future Expansion Preview
-            </Badge>
-            <Badge variant="outline" className="text-[11px]">
-              Sample Roadmap UI
-            </Badge>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Per SwasthyaSetu&apos;s MVP architecture, Modules 1–4 (Records, Emergency Health Passport, AI Assistant, Blood Assistance) are fully live; doctor discovery and appointment reminders below preview the post-MVP Healthcare Access expansion.
-          </p>
-        </div>
-      </div>
-
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-2">
           <CardHeader>

@@ -100,8 +100,8 @@ export default function MedicineInfoPage() {
       pageTitle={t.nav.medicineInfo}
       pageSubtitle={
         language === "hi"
-          ? "दवा का उद्देश्य, सामान्य दुष्प्रभाव, चेतावनी और डॉक्टर से पूछने वाले प्रश्न—विश्वसनीय स्रोतों के साथ।"
-          : "Understand medicine purpose, safe usage reminders, side effects, and reliable reference links in English & Hindi."
+          ? "दवा का उद्देश्य, सुरक्षित उपयोग और सामान्य दुष्प्रभाव।"
+          : "Medication purpose, safe usage, and side effects."
       }
     >
       <SafetyBanner
@@ -109,12 +109,12 @@ export default function MedicineInfoPage() {
         title={
           language === "hi"
             ? "दवा सुरक्षा चेतावनी"
-            : "Medication Safety & Reference Notice"
+            : "Medication Safety Notice"
         }
         message={
           language === "hi"
-            ? "यह टूल केवल शैक्षिक जानकारी प्रदान करता है। बिना डॉक्टर या फार्मासिस्ट से पूछे कोई दवा शुरू, बंद या खुराक में बदलाव न करें।"
-            : "AI-generated medication summaries are for patient education only. Never start, stop, or adjust dosages without consulting a physician or licensed pharmacist."
+            ? "केवल शैक्षिक जानकारी। बिना डॉक्टर की सलाह के कोई दवा शुरू, बंद या खुराक न बदलें।"
+            : "Educational information only. Do not start, stop, or adjust doses without a doctor's advice."
         }
       />
 
@@ -126,7 +126,7 @@ export default function MedicineInfoPage() {
               {language === "hi" ? "दवा खोजें" : "Look Up Medicine Information"}
             </CardTitle>
             <CardDescription className="text-xs">
-              Select a common medicine or type any prescription/OTC name.
+              Select a medicine or search by name.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

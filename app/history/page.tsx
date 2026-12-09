@@ -21,7 +21,6 @@ import {
 } from "recharts"
 
 import { AppShell } from "@/components/app-shell"
-import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -170,19 +169,10 @@ export default function HealthHistoryPage() {
       pageTitle={t.nav.healthHistory}
       pageSubtitle={
         language === "hi"
-          ? "एलर्जी, मौजूदा स्थितियां और दवाएं—प्रत्येक प्रविष्टि रोगी-दर्ज या चिकित्सक-सत्यापित के रूप में चिह्नित है।"
-          : "Allergies, existing conditions, and active medications—clearly labeled Patient-Reported vs Clinician-Verified."
+          ? "एलर्जी, स्वास्थ्य स्थितियां और वर्तमान दवाएं प्रबंधित करें।"
+          : "Manage allergies, conditions, and medications."
       }
     >
-      <SafetyBanner
-        title={language === "hi" ? "डेटा सत्यापन लेबलिंग" : "Clear Verification Labeling"}
-        message={
-          language === "hi"
-            ? "स्वयं जोड़ी गई एलर्जी और दवाएं 'Patient-Reported' के रूप में चिह्नित होती हैं और आपके Emergency Health Passport में सिंक होती हैं।"
-            : "Self-entered allergies, conditions, and medications are clearly tagged as Patient-Reported and automatically stay aligned with your Emergency Health Passport."
-        }
-      />
-
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="min-w-0 border-border bg-card shadow-xs">
           <CardHeader>
@@ -192,8 +182,8 @@ export default function HealthHistoryPage() {
             </CardTitle>
             <CardDescription className="text-xs">
               {language === "hi"
-                ? "आपातकालीन स्थिति में प्रमुख चेतावनी के रूप में प्रदर्शित"
-                : "Highlighted prominently on your Emergency Health Passport"}
+                ? "इमरजेंसी हेल्थ पासपोर्ट में प्रदर्शित"
+                : "Shown on Emergency Health Passport"}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -293,8 +283,8 @@ export default function HealthHistoryPage() {
             </CardTitle>
             <CardDescription className="text-xs">
               {language === "hi"
-                ? "दीर्घकालिक या पिछली चिकित्सा स्थितियां"
-                : "Chronic and monitored clinical conditions"}
+                ? "दीर्घकालिक व सक्रिय स्थितियां"
+                : "Chronic and monitored conditions"}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -371,8 +361,8 @@ export default function HealthHistoryPage() {
             </CardTitle>
             <CardDescription className="text-xs">
               {language === "hi"
-                ? "आपातकालीन उत्तरदाताओं को दवा इंटरैक्शन से बचाने में मददगार"
-                : "Helps clinicians avoid drug conflicts during emergencies"}
+                ? "सक्रिय दवाएं और खुराक"
+                : "Active prescriptions & dosage"}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -453,8 +443,8 @@ export default function HealthHistoryPage() {
             </CardTitle>
             <CardDescription className="text-xs">
               {language === "hi"
-                ? "सिस्टोलिक बीपी और फास्टिंग ग्लूकोज़ का तुलनात्मक दृश्य"
-                : "Six-month comparison of Systolic BP (mmHg) and Fasting Glucose (mg/dL)"}
+                ? "सिस्टोलिक बीपी और फास्टिंग ग्लूकोज़"
+                : "Systolic BP (mmHg) & Fasting Glucose (mg/dL)"}
             </CardDescription>
           </CardHeader>
           <CardContent>

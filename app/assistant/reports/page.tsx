@@ -149,8 +149,8 @@ function ReportExplainerInner() {
       pageTitle={t.nav.reportExplainer}
       pageSubtitle={
         language === "hi"
-          ? "अपनी पुष्ट की गई रिपोर्ट को सरल हिंदी या अंग्रेज़ी में समझें—डॉक्टर से पूछने योग्य प्रश्नों के साथ।"
-          : "Structured, plain-language report understanding in English and Hindi with limitations and doctor questions."
+          ? "पुष्ट की गई रिपोर्ट की सरल हिंदी या अंग्रेज़ी व्याख्या।"
+          : "Plain-language lab report breakdown in English and Hindi."
       }
     >
       <SafetyBanner
@@ -162,8 +162,8 @@ function ReportExplainerInner() {
         }
         message={
           language === "hi"
-            ? "बाहरी AI सेवा को पाठ भेजने से पहले आपकी स्पष्ट सहमति आवश्यक है। संवेदनशील रिपोर्ट पाठ एप्लिकेशन लॉग में सहेजा नहीं जाता। यह चिकित्सा निदान नहीं है।"
-            : "Explicit consent is required before sending confirmed text to AI services. Sensitive document text is never retained in application logs. AI can make mistakes—always confirm with your doctor."
+            ? "AI व्याख्या के लिए आपकी सहमति आवश्यक है। यह चिकित्सा निदान नहीं है—हमेशा डॉक्टर से पुष्टि करें।"
+            : "Consent is required before AI processing. Educational summary only—not a medical diagnosis."
         }
       />
 
@@ -178,7 +178,7 @@ function ReportExplainerInner() {
                   : "Select Record or Paste Confirmed Text"}
               </CardTitle>
               <CardDescription className="text-xs">
-                Structured medical explainer (not an unrestricted chatbot).
+                Choose a saved record or paste report text.
               </CardDescription>
             </CardHeader>
             <CardContent>

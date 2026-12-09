@@ -14,7 +14,6 @@ import {
 } from "lucide-react"
 
 import { AppShell } from "@/components/app-shell"
-import { SafetyBanner } from "@/components/safety-banner"
 import { useLanguage } from "@/components/language-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -103,8 +102,8 @@ export default function MyEmergencyRequestsPage() {
       pageTitle={t.nav.myRequests}
       pageSubtitle={
         language === "hi"
-          ? "अपने सभी रक्त और आपातकालीन अनुरोधों की स्थिति ट्रैक और अपडेट करें।"
-          : "Track verification status, update coordination progress, and share emergency contact cards."
+          ? "अपने रक्त और आपातकालीन अनुरोधों की स्थिति ट्रैक करें।"
+          : "Track and update your blood assistance requests."
       }
       actions={
         <Link
@@ -116,8 +115,6 @@ export default function MyEmergencyRequestsPage() {
         </Link>
       }
     >
-      <SafetyBanner />
-
       <div className="space-y-4">
         {requests.length === 0 ? (
           <Card className="border-dashed border-border p-10 text-center text-sm text-muted-foreground">

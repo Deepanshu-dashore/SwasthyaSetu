@@ -114,21 +114,21 @@ export default function BloodRequestPage() {
       pageTitle={t.nav.bloodRequest}
       pageSubtitle={
         language === "hi"
-          ? "रक्त और आपातकालीन सहायता अनुरोध बनाएं—सत्यापन संदर्भ और आधिकारिक ब्लड बैंक संसाधनों के साथ।"
-          : "Create a verified blood & emergency assistance request with official blood bank links and moderation checks."
+          ? "अस्पताल सत्यापन संदर्भ के साथ रक्त सहायता अनुरोध बनाएं।"
+          : "Submit a blood request with hospital requisition verification."
       }
     >
       <SafetyBanner
         tone="warning"
         title={
           language === "hi"
-            ? "सत्यापन एवं लाइव स्टॉक सूचना"
-            : "Verification Workflow & Blood Stock Disclaimer"
+            ? "लाइव ब्लड स्टॉक सूचना"
+            : "Blood Stock Disclaimer"
         }
         message={
           language === "hi"
-            ? "फर्जी अनुरोधों को रोकने के लिए अस्पताल संदर्भ आईडी अनिवार्य है। नीचे दी गई ब्लड बैंक सूची केवल नमूना डेटा है—लाइव उपलब्धता के लिए आधिकारिक e-RaktKosh देखें या 108/112 पर कॉल करें।"
-            : "To prevent fake blood requests, every submission includes a hospital requisition reference and moderation status. SwasthyaSetu does not hold live blood inventory—use official e-RaktKosh resources below."
+            ? "स्वास्थ्यसेतु में लाइव ब्लड स्टॉक नहीं है। लाइव उपलब्धता के लिए e-RaktKosh देखें या 108/112 पर कॉल करें।"
+            : "SwasthyaSetu does not hold live blood inventory. Verify live stock via e-RaktKosh below or call 108 / 112."
         }
       />
 
@@ -142,7 +142,7 @@ export default function BloodRequestPage() {
                 : "New Blood Assistance Request"}
             </CardTitle>
             <CardDescription className="text-xs">
-              All fields are tracked in My Requests and audit-logged.
+              Tracked in My Requests.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -381,7 +381,7 @@ export default function BloodRequestPage() {
                 </Badge>
               </div>
               <CardDescription className="text-xs">
-                Not live inventory—demonstration directory only.
+                Sample directory only — not live stock.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2.5 text-xs">

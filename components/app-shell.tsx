@@ -26,7 +26,6 @@ import {
 
 import { cn } from "@/lib/utils"
 import { useLanguage } from "@/components/language-provider"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Sidebar,
@@ -334,17 +333,9 @@ export function AppShell({
             <SidebarTrigger className="-ml-1" />
             <div className="hidden h-5 w-px bg-border sm:block" />
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="truncate text-sm font-semibold text-foreground md:text-base">
-                  {pageTitle || t.brandName}
-                </span>
-                <Badge
-                  variant="outline"
-                  className="hidden border-[#16A6A1]/40 bg-[#E7F6F5] text-[11px] font-medium text-[#0E6F6B] sm:inline-flex"
-                >
-                  {t.demoBadge}
-                </Badge>
-              </div>
+              <span className="block truncate text-sm font-semibold text-foreground md:text-base">
+                {pageTitle || t.brandName}
+              </span>
             </div>
           </div>
 
