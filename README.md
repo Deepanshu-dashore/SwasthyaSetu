@@ -23,4 +23,6 @@ import { Button } from "@/components/ui/button";
 
 V1 demmk data ui - 3e4ba0ac00912c14d0634bc50fff11cae6e91540
 
-V2 - ui fix - a897a15c46322f626f9feb86e58bbe527ea2375a
+V2 - Modules UI fix - a897a15c46322f626f9feb86e58bbe527ea2375a
+
+V2 - Unnecessary texts - fbc24e4ea8bca9db74cda9468ccd1e090cea3acd
