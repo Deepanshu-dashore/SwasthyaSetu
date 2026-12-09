@@ -59,7 +59,7 @@ export default function AppointmentsPage() {
       pageSubtitle={
         language === "hi"
           ? "मॉड्यूल 5 — भविष्य विस्तार पूर्वावलोकन (MVP दायरे से बाहर, रोडमैप में शामिल)।"
-          : "Module 5 — Healthcare Access (Future Expansion Preview protecting Hackathon MVP scope)."
+          : "Module 5 — Healthcare Access (Future Expansion Preview protecting MVP scope)."
       }
     >
       <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#1769AA]/25 bg-[#EEF5FC] p-4 sm:flex-row sm:items-center dark:bg-sky-950/30">

@@ -164,7 +164,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
     secondaryRoute: { label: "Profile Settings", href: "/settings/profile" },
     icon: CalendarClock,
     purpose:
-      "Protect Hackathon MVP scope by keeping Phase 2 doctor discovery as a clean preview while giving full control over profile, language, and security.",
+      "Protect MVP scope by keeping Phase 2 doctor discovery as a clean preview while giving full control over profile, language, and security.",
     whatWeBuilt: [
       "Appointments (/appointments) badged 'Module 5 • Future Expansion Preview' with sample specialists and 24x7 hospital directory.",
       "Settings -> Profile (/settings/profile) for patient details & emergency contacts, Language (/settings/language) for EN/HI, and Privacy & Security (/settings/security) for AI consent & full AuditLog.",
@@ -251,7 +251,7 @@ const RISK_MATRIX = [
       "Built-in bilingual EN/HI fallback demo responses and pre-seeded synthetic sample documents.",
   },
   {
-    risk: "Scope creep during hackathon",
+    risk: "Scope creep beyond core MVP",
     mitigation:
       "Modules 1–4 fully implemented; Module 5 (Appointments) isolated as a clean Future Expansion Preview.",
   },
@@ -507,7 +507,7 @@ export default function ProjectOverviewPage() {
               : "What You Should Do — Walkthrough Checklist & Next Steps"}
           </CardTitle>
           <CardDescription className="text-xs">
-            Interactive 6-step hackathon presentation checklist plus production hardening steps.
+            Interactive 6-step live presentation checklist plus production hardening steps.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -576,7 +576,7 @@ export default function ProjectOverviewPage() {
               <div className="space-y-2 rounded-xl border border-border p-4 text-xs">
                 <div className="flex items-center gap-2 font-semibold text-[#16A6A1]">
                   <UserCheck className="size-4" />
-                  <span>2. Connect Supabase & Prisma (Post-Hackathon)</span>
+                  <span>2. Connect Supabase & Prisma (Production Upgrade)</span>
                 </div>
                 <p className="text-muted-foreground">
                   Replace the JSON seed store in <code className="rounded bg-muted px-1 py-0.5">lib/server/store.ts</code> with Supabase PostgreSQL + Prisma ORM, Supabase Auth, and private Supabase Storage signed URLs.
@@ -596,7 +596,7 @@ export default function ProjectOverviewPage() {
               <div className="space-y-2 rounded-xl border border-border p-4 text-xs">
                 <div className="flex items-center gap-2 font-semibold text-[#D92D20]">
                   <ShieldAlert className="size-4" />
-                  <span>4. Hackathon Presentation Rule</span>
+                  <span>4. Live Presentation Rule</span>
                 </div>
                 <p className="text-muted-foreground">
                   Always present using the pre-loaded synthetic demo profile (Aarav Sharma) and sample records—never upload real patient health records during live demos.

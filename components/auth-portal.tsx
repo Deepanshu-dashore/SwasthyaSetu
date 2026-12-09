@@ -337,7 +337,7 @@ function AuthPortalInner({
               <p className="font-semibold text-foreground">
                 {language === "hi"
                   ? "सिंथेटिक डेमो और सुरक्षा सूचना"
-                  : "Privacy-First Hackathon Demo Notice"}
+                  : "Privacy-First Demo Notice"}
               </p>
               <p className="text-muted-foreground">
                 {language === "hi"

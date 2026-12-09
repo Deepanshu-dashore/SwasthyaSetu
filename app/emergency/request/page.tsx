@@ -281,7 +281,7 @@ export default function BloodRequestPage() {
                   onCheckedChange={(c) => setAttestation(Boolean(c))}
                 />
                 <span className="leading-snug text-foreground">
-                  I confirm this is a genuine coordination request (or synthetic hackathon demo) backed by a valid hospital requisition reference.
+                  I confirm this is a genuine coordination request backed by a valid hospital requisition reference.
                 </span>
               </label>
 

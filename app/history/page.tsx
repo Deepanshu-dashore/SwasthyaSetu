@@ -197,26 +197,35 @@ export default function HealthHistoryPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={addAllergy} className="grid gap-2 sm:grid-cols-4">
-              <Input
-                placeholder="Substance (e.g., Sulfa)"
-                value={newAllergy}
-                onChange={(e) => setNewAllergy(e.target.value)}
-                className="sm:col-span-2"
-              />
-              <Input
-                placeholder="Reaction"
-                value={newReaction}
-                onChange={(e) => setNewReaction(e.target.value)}
-              />
-              <div className="flex gap-1.5">
+            <form onSubmit={addAllergy} className="space-y-2">
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Input
+                  placeholder={
+                    language === "hi"
+                      ? "पदार्थ (जैसे, Penicillin / Sulfa)"
+                      : "Substance (e.g., Sulfa)"
+                  }
+                  value={newAllergy}
+                  onChange={(e) => setNewAllergy(e.target.value)}
+                />
+                <Input
+                  placeholder={
+                    language === "hi"
+                      ? "प्रतिक्रिया (जैसे, दाने)"
+                      : "Reaction (e.g., Hives)"
+                  }
+                  value={newReaction}
+                  onChange={(e) => setNewReaction(e.target.value)}
+                />
+              </div>
+              <div className="flex items-center gap-2">
                 <Select
                   value={newSeverity}
                   onValueChange={(v) => {
                     if (v) setNewSeverity(v as "MILD" | "MODERATE" | "SEVERE")
                   }}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="min-w-0 flex-1">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -227,11 +236,11 @@ export default function HealthHistoryPage() {
                 </Select>
                 <Button
                   type="submit"
-                  size="icon"
-                  className="shrink-0 bg-[#1769AA] text-white"
+                  className="shrink-0 bg-[#1769AA] text-white hover:bg-[#1769AA]/90"
                   aria-label="Add allergy"
                 >
-                  <Plus className="size-4" />
+                  <Plus className="mr-1 size-4" />
+                  {language === "hi" ? "जोड़ें" : "Add"}
                 </Button>
               </div>
             </form>

@@ -69,6 +69,42 @@ const SAMPLE_OCR_PRESETS = [
   },
 ]
 
+interface ParsedRecordLine {
+  label: string | null
+  value: string
+}
+
+/** Parse OCR text into concise key-value rows and omit redundant all-caps banner lines. */
+function parseRecordContent(text: string): ParsedRecordLine[] {
+  const rawLines = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+
+  if (rawLines.length === 0) return []
+
+  const first = rawLines[0]
+  const startsWithBanner =
+    rawLines.length > 1 &&
+    !first.includes(":") &&
+    first === first.toUpperCase() &&
+    /[A-Z]/.test(first)
+
+  const contentLines = startsWithBanner ? rawLines.slice(1) : rawLines
+
+  return contentLines.map((line) => {
+    const colonIndex = line.indexOf(":")
+    if (colonIndex > 0 && colonIndex <= 40) {
+      const label = line.slice(0, colonIndex).trim()
+      const value = line.slice(colonIndex + 1).trim()
+      if (label && value && !/^https?$/i.test(label) && !/^\d{1,2}$/.test(label)) {
+        return { label, value }
+      }
+    }
+    return { label: null, value: line }
+  })
+}
+
 export default function MedicalRecordsPage() {
   const { language, t } = useLanguage()
   const [records, setRecords] = React.useState<MedicalRecord[]>([])
@@ -93,6 +129,7 @@ export default function MedicalRecordsPage() {
     null
   )
   const [signedUrlNote, setSignedUrlNote] = React.useState<string>("")
+  const [showFullText, setShowFullText] = React.useState(false)
 
   const loadRecords = React.useCallback(async () => {
     const res = await fetch("/api/medical-records")
@@ -220,6 +257,7 @@ export default function MedicalRecordsPage() {
     const data = await res.json()
     setSelectedRecord(data.record)
     setSignedUrlNote(data.shortLivedUrlNote || "")
+    setShowFullText(false)
   }
 
   async function handleDeleteRecord(id: string) {
@@ -241,6 +279,12 @@ export default function MedicalRecordsPage() {
       r.hospitalOrLab.toLowerCase().includes(q)
     return matchesCategory && matchesSearch
   })
+
+  const parsedItems = React.useMemo(
+    () => (selectedRecord ? parseRecordContent(selectedRecord.extractedText) : []),
+    [selectedRecord]
+  )
+  const visibleItems = showFullText ? parsedItems : parsedItems.slice(0, 5)
 
   return (
     <AppShell
@@ -539,55 +583,141 @@ export default function MedicalRecordsPage() {
       <Dialog
         open={Boolean(selectedRecord)}
         onOpenChange={(open) => {
-          if (!open) setSelectedRecord(null)
+          if (!open) {
+            setSelectedRecord(null)
+            setShowFullText(false)
+          }
         }}
       >
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent className="w-full max-w-[calc(100%-2rem)] gap-0 overflow-hidden p-0 sm:max-w-lg">
           {selectedRecord ? (
-            <>
-              <DialogHeader>
-                <DialogTitle>{selectedRecord.title}</DialogTitle>
-                <DialogDescription>
-                  {selectedRecord.recordDate} • {selectedRecord.hospitalOrLab}
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 rounded-lg border border-[#1769AA]/20 bg-[#EEF5FC] px-3 py-2 text-[11px] text-[#172B4D]">
-                  <Lock className="size-3.5 shrink-0 text-[#1769AA]" />
-                  <span className="truncate font-mono">{signedUrlNote}</span>
+            <div className="flex min-w-0 flex-col">
+              <div className="border-b border-border bg-[#F5F8FC] px-5 py-4 pr-11 dark:bg-muted/30">
+                <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                  <Badge variant="secondary" className="text-[10px] font-medium">
+                    {selectedRecord.category.replace(/_/g, " ")}
+                  </Badge>
+                  {selectedRecord.ocrConfirmed ? (
+                    <Badge
+                      variant="outline"
+                      className="border-[#16A6A1]/40 bg-[#E7F6F5] text-[10px] text-[#0E6F6B]"
+                    >
+                      <CheckCircle2 className="mr-1 size-3" />
+                      OCR Confirmed
+                    </Badge>
+                  ) : null}
+                  <span className="text-[11px] text-muted-foreground">
+                    {selectedRecord.recordDate}
+                  </span>
                 </div>
 
-                <div>
-                  <p className="mb-1 text-xs font-semibold text-muted-foreground">
-                    Confirmed OCR Text
-                  </p>
-                  <pre className="max-h-64 overflow-y-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs whitespace-pre-wrap text-foreground">
-                    {selectedRecord.extractedText}
-                  </pre>
+                <DialogHeader className="gap-1 text-left">
+                  <DialogTitle className="text-base leading-snug font-semibold break-words text-foreground">
+                    {selectedRecord.title}
+                  </DialogTitle>
+                  <DialogDescription className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+                    <span className="truncate">{selectedRecord.hospitalOrLab}</span>
+                    <span>•</span>
+                    <span className="max-w-full truncate font-mono text-[11px]">
+                      {selectedRecord.fileName}
+                    </span>
+                  </DialogDescription>
+                </DialogHeader>
+              </div>
+
+              <div className="min-w-0 space-y-3.5 px-5 py-4">
+                <div
+                  title={signedUrlNote}
+                  className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-[#1769AA]/20 bg-[#EEF5FC] px-3 py-2 text-[11px] text-[#172B4D] dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-100"
+                >
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <Lock className="size-3.5 shrink-0 text-[#1769AA] dark:text-sky-400" />
+                    <span className="truncate font-medium">
+                      {language === "hi"
+                        ? "निजी हस्ताक्षरित पहुँच • 120s मान्य"
+                        : "Private Signed Access • 120s TTL"}
+                    </span>
+                  </div>
+                  <span className="max-w-[140px] shrink-0 truncate rounded bg-white/80 px-1.5 py-0.5 font-mono text-[10px] text-[#1769AA] dark:bg-slate-900/60 dark:text-sky-300">
+                    /{selectedRecord.signedAccessToken}
+                  </span>
                 </div>
 
-                <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="destructive"
-                    onClick={() => handleDeleteRecord(selectedRecord.id)}
-                    className="w-full gap-1 sm:w-auto"
-                  >
-                    <Trash2 className="size-3.5" />
-                    Delete Record
-                  </Button>
-                  <Link
-                    href={`/assistant/reports?recordId=${selectedRecord.id}`}
-                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#1769AA] px-3 text-xs font-medium text-white hover:bg-[#1769AA]/90 sm:w-auto"
-                  >
-                    <Bot className="size-3.5" />
-                    Open in AI Report Explainer
-                  </Link>
+                <div className="min-w-0 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-foreground">
+                      {language === "hi"
+                        ? "पुष्ट मुख्य विवरण"
+                        : "Key Confirmed Findings"}
+                    </p>
+                    <span className="text-[11px] text-muted-foreground">
+                      {parsedItems.length}{" "}
+                      {language === "hi" ? "प्रविष्टियाँ" : "items"}
+                    </span>
+                  </div>
+
+                  <div className="max-h-56 divide-y divide-border/70 overflow-x-hidden overflow-y-auto rounded-xl border border-border bg-card">
+                    {visibleItems.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="flex min-w-0 flex-col gap-0.5 px-3.5 py-2.5 text-xs sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"
+                      >
+                        {item.label ? (
+                          <>
+                            <span className="shrink-0 font-medium text-muted-foreground sm:max-w-[42%] sm:break-words">
+                              {item.label}
+                            </span>
+                            <span className="min-w-0 font-medium break-words text-foreground sm:text-right">
+                              {item.value}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="min-w-0 leading-relaxed break-words text-foreground">
+                            {item.value}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {parsedItems.length > 5 ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowFullText((v) => !v)}
+                      className="text-xs font-medium text-[#1769AA] hover:underline"
+                    >
+                      {showFullText
+                        ? language === "hi"
+                          ? "संक्षिप्त दिखाएं"
+                          : "Show fewer items"
+                        : language === "hi"
+                          ? `सभी ${parsedItems.length} प्रविष्टियाँ देखें`
+                          : `Show all ${parsedItems.length} items`}
+                    </button>
+                  ) : null}
                 </div>
               </div>
-            </>
+
+              <div className="flex flex-col-reverse gap-2 border-t border-border bg-muted/30 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="destructive"
+                  onClick={() => handleDeleteRecord(selectedRecord.id)}
+                  className="w-full gap-1.5 sm:w-auto"
+                >
+                  <Trash2 className="size-3.5" />
+                  {language === "hi" ? "रिकॉर्ड हटाएं" : "Delete Record"}
+                </Button>
+                <Link
+                  href={`/assistant/reports?recordId=${selectedRecord.id}`}
+                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#1769AA] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#1769AA]/90 sm:w-auto"
+                >
+                  <Bot className="size-3.5" />
+                  {language === "hi" ? "AI रिपोर्ट व्याख्या" : "Explain with AI"}
+                </Link>
+              </div>
+            </div>
           ) : null}
         </DialogContent>
       </Dialog>
