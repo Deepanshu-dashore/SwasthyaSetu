@@ -7,6 +7,8 @@ import {
   BookOpen,
   Bot,
   CheckCircle2,
+  Download,
+  FilePenLine,
   FileText,
   HelpCircle,
   ShieldAlert,
@@ -37,6 +39,86 @@ import {
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import type { AIAnalysis, LanguageCode, MedicalRecord } from "@/lib/types"
+
+/** Escape HTML special characters before building downloadable report markup. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
+/** Build a self-contained UTF-8 HTML document for the explained medical report. */
+function buildReportHtml(analysis: AIAnalysis): string {
+  const findingsHtml = analysis.findings
+    .map(
+      (f) => `
+      <div class="finding">
+        <div class="finding-head">
+          <strong>${escapeHtml(f.parameter)}</strong>
+          <span class="badge badge-${escapeHtml(f.status.toLowerCase())}">${escapeHtml(f.status)}</span>
+        </div>
+        <div class="mono">${escapeHtml(f.value)}</div>
+        <div class="muted">Ref: ${escapeHtml(f.normalRange)}</div>
+        <p>${escapeHtml(f.explanation)}</p>
+      </div>`
+    )
+    .join("")
+
+  const questionsHtml = analysis.doctorQuestions
+    .map((q) => `<li>${escapeHtml(q)}</li>`)
+    .join("")
+
+  const sourcesHtml = analysis.sources
+    .map((s) => `<li>${escapeHtml(s)}</li>`)
+    .join("")
+
+  return `<!DOCTYPE html>
+<html lang="${analysis.language === "hi" ? "hi" : "en"}">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(analysis.subjectTitle)} - SwasthyaSetu Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #172B4D; background: #F5F8FC; margin: 0; padding: 32px 16px; }
+    .container { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #DDE5F0; border-radius: 12px; padding: 28px; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    h2 { font-size: 15px; margin: 22px 0 10px; color: #1769AA; }
+    .meta { font-size: 12px; color: #52637D; margin-bottom: 18px; }
+    .summary { background: #F5F8FC; padding: 14px; border-radius: 8px; line-height: 1.55; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .finding { border: 1px solid #DDE5F0; border-radius: 8px; padding: 12px; font-size: 13px; }
+    .finding-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; }
+    .badge-normal { background: #D1FAE5; color: #065F46; }
+    .badge-high { background: #FFE4E6; color: #9F1239; }
+    .mono { font-family: ui-monospace, monospace; font-size: 13px; margin-bottom: 2px; }
+    .muted { font-size: 11px; color: #52637D; margin-bottom: 6px; }
+    .finding p { margin: 0; color: #52637D; line-height: 1.45; }
+    ol, ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6; }
+    .notice { margin-top: 22px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 12px 14px; font-size: 12px; color: #78350F; }
+    @media print { body { background: #fff; padding: 0; } .container { border: none; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>${escapeHtml(analysis.subjectTitle)}</h1>
+    <div class="meta">SwasthyaSetu Report Summary • ${analysis.language === "hi" ? "हिन्दी" : "English"} • ${escapeHtml(new Date(analysis.createdAt).toLocaleString())}</div>
+    <h2>${analysis.language === "hi" ? "सरल भाषा में सारांश" : "Plain-Language Summary"}</h2>
+    <div class="summary">${escapeHtml(analysis.summary)}</div>
+    <h2>${analysis.language === "hi" ? "प्रमुख निष्कर्ष" : "Key Findings & Terminology"}</h2>
+    <div class="grid">${findingsHtml}</div>
+    <h2>${analysis.language === "hi" ? "डॉक्टर से पूछने योग्य प्रश्न" : "Questions to Discuss With Your Doctor"}</h2>
+    <ol>${questionsHtml}</ol>
+    <div class="notice">
+      <strong>Limitations &amp; Doctor Referral:</strong> ${escapeHtml(analysis.limitations)}
+      <ul>${sourcesHtml}</ul>
+    </div>
+  </div>
+</body>
+</html>`
+}
 
 function ReportExplainerInner() {
   const searchParams = useSearchParams()
@@ -142,6 +224,28 @@ function ReportExplainerInner() {
     } finally {
       setLoading(false)
     }
+  }
+
+  function handleDownloadReport() {
+    if (!activeAnalysis) return
+    const slug =
+      activeAnalysis.subjectTitle
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "medical-report"
+    const html = buildReportHtml(activeAnalysis)
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = `${slug}-explained.html`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+    toast.success(
+      language === "hi" ? "रिपोर्ट डाउनलोड हो गई।" : "Report downloaded."
+    )
   }
 
   return (
@@ -316,21 +420,51 @@ function ReportExplainerInner() {
           {activeAnalysis ? (
             <Card className="border-border bg-card shadow-xs">
               <CardHeader className="border-b border-border pb-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <CardTitle className="text-base font-semibold">
-                      {activeAnalysis.subjectTitle}
-                    </CardTitle>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <CardTitle className="text-base font-semibold">
+                        {activeAnalysis.subjectTitle}
+                      </CardTitle>
+                      <Badge variant="outline" className="text-[11px]">
+                        {activeAnalysis.mode === "GEMINI_LIVE"
+                          ? "Gemini API Live"
+                          : "Offline / Demo Fallback"}
+                      </Badge>
+                    </div>
                     <CardDescription className="text-xs">
                       Language: {activeAnalysis.language === "hi" ? "हिन्दी" : "English"} •{" "}
                       {new Date(activeAnalysis.createdAt).toLocaleString()}
                     </CardDescription>
                   </div>
-                  <Badge variant="outline" className="text-[11px]">
-                    {activeAnalysis.mode === "GEMINI_LIVE"
-                      ? "Gemini API Live"
-                      : "Offline / Demo Fallback"}
-                  </Badge>
+
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={handleDownloadReport}
+                      className="gap-1.5 text-xs"
+                    >
+                      <Download className="size-3.5 text-[#1769AA]" />
+                      {language === "hi" ? "रिपोर्ट डाउनलोड करें" : "Download Report"}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled
+                      title={
+                        language === "hi"
+                          ? "रिपोर्ट अपडेट सुविधा जल्द आ रही है"
+                          : "Update Report coming soon"
+                      }
+                      className="gap-1.5 text-xs"
+                    >
+                      <FilePenLine className="size-3.5" />
+                      {language === "hi" ? "रिपोर्ट अपडेट करें" : "Update Report"}
+                    </Button>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="space-y-5 pt-5">

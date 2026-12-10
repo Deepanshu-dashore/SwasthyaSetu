@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
@@ -12,7 +13,6 @@ import {
   Droplets,
   FileText,
   Globe,
-  HeartPulse,
   History,
   LayoutDashboard,
   ListChecks,
@@ -140,19 +140,27 @@ export function AppShell({
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon" className="border-r border-sidebar-border">
-        <SidebarHeader className="border-b border-sidebar-border px-3 py-3">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#1769AA] text-white">
-              <HeartPulse className="size-5" />
-            </div>
-            <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-              <div className="truncate text-sm font-semibold tracking-tight text-foreground">
-                {t.brandName}
-              </div>
-              <div className="truncate text-[11px] font-medium text-[#16A6A1]">
-                {t.subtitle}
-              </div>
-            </div>
+        <SidebarHeader className="border-b border-sidebar-border px-3 py-2.5">
+          <Link
+            href="/dashboard"
+            className="flex items-center justify-center rounded-lg group-data-[collapsible=icon]:justify-center dark:bg-white/95 dark:px-1.5 dark:py-1"
+          >
+            <Image
+              src="/swasthyasetu-logo.png"
+              alt={t.brandName}
+              width={190}
+              height={45}
+              priority
+              className="h-9 w-auto object-contain group-data-[collapsible=icon]:hidden"
+            />
+            <Image
+              src="/swasthyasetu-icon.png"
+              alt={t.brandName}
+              width={32}
+              height={32}
+              priority
+              className="hidden size-8 shrink-0 object-contain group-data-[collapsible=icon]:block"
+            />
           </Link>
         </SidebarHeader>
 

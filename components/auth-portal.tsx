@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { toast } from "@/components/ui/sonner"
@@ -10,7 +11,6 @@ import {
   Bot,
   Droplets,
   FileText,
-  HeartPulse,
   Lock,
   QrCode,
   ShieldCheck,
@@ -228,18 +228,18 @@ function AuthPortalInner({
     <div className="min-h-screen bg-[#F5F8FC] text-[#172B4D] dark:bg-background dark:text-foreground">
       <header className="border-b border-border bg-card/90 backdrop-blur-xs">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-[#1769AA] text-white">
-              <HeartPulse className="size-5" />
-            </div>
-            <div>
-              <span className="block text-sm font-bold tracking-tight">
-                {t.brandName}
-              </span>
-              <span className="block text-[11px] font-medium text-[#16A6A1]">
-                {t.subtitle}
-              </span>
-            </div>
+          <Link
+            href="/"
+            className="flex items-center rounded-lg dark:bg-white/95 dark:px-2 dark:py-0.5"
+          >
+            <Image
+              src="/swasthyasetu-logo.png"
+              alt="SwasthyaSetu — Your Health. Your Records. Help When It Matters."
+              width={202}
+              height={48}
+              priority
+              className="h-9 w-auto object-contain sm:h-11"
+            />
           </Link>
 
           <div className="flex items-center gap-2">

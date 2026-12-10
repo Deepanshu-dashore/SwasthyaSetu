@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { toast } from "@/components/ui/sonner"
 import {
   AlertTriangle,
   ArrowLeft,
-  HeartPulse,
   KeyRound,
   Lock,
   Phone,
@@ -138,9 +138,14 @@ export default function PassportVerifyPage() {
       <div className="mx-auto max-w-2xl space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-[#1769AA] text-white">
-              <HeartPulse className="size-5" />
-            </div>
+            <Image
+              src="/swasthyasetu-icon.png"
+              alt="SwasthyaSetu"
+              width={38}
+              height={38}
+              priority
+              className="size-9 shrink-0 object-contain"
+            />
             <div>
               <h1 className="text-base font-bold">SwasthyaSetu Emergency Verification</h1>
               <p className="text-xs text-muted-foreground">

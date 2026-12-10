@@ -221,7 +221,7 @@ export default function HealthPassportPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Digital Emergency Health Card + QR */}
         <div className="min-w-0 space-y-4 lg:col-span-7">
-          <Card className="overflow-hidden border-border bg-card shadow-sm">
+          <Card className="gap-0 overflow-hidden border-border bg-card py-0 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1769AA] px-4 py-4 text-white sm:px-5">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="size-5" />
@@ -249,8 +249,8 @@ export default function HealthPassportPage() {
               </div>
             </div>
 
-            <CardContent className="grid gap-5 p-4 sm:grid-cols-3 sm:p-5">
-              <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-[#F5F8FC] p-4 dark:bg-muted/30">
+            <CardContent className="grid items-start gap-5 p-4 sm:grid-cols-3 sm:p-5">
+              <div className="flex flex-col items-center self-start rounded-xl border border-border bg-[#F5F8FC] p-3.5 dark:bg-muted/30">
                 <QrCodePreview
                   value={qrPayload}
                   size={156}
