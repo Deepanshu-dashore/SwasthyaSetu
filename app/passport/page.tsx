@@ -104,7 +104,7 @@ export default function HealthPassportPage() {
           )
         }
       })
-      .catch(() => {})
+      .catch(() => { })
     return () => {
       active = false
     }
@@ -249,8 +249,8 @@ export default function HealthPassportPage() {
               </div>
             </div>
 
-            <CardContent className="grid items-start gap-5 p-4 sm:grid-cols-3 sm:p-5">
-              <div className="flex flex-col items-center self-start rounded-xl border border-border bg-[#F5F8FC] p-3.5 dark:bg-muted/30">
+            <CardContent className="grid items-center gap-5 p-4 sm:grid-cols-3 sm:p-5">
+              <div className="flex w-full flex-col items-center justify-center self-center justify-self-center rounded-xl border border-border bg-[#F5F8FC] p-3 dark:bg-muted/30">
                 <QrCodePreview
                   value={qrPayload}
                   size={156}
@@ -259,8 +259,8 @@ export default function HealthPassportPage() {
                 <Badge
                   className={
                     isActive
-                      ? "mt-3 bg-[#E7F6F5] text-[#0E6F6B] hover:bg-[#E7F6F5]"
-                      : "mt-3 bg-destructive/10 text-destructive"
+                      ? "mt-2.5 bg-[#E7F6F5] text-[#0E6F6B] hover:bg-[#E7F6F5]"
+                      : "mt-2.5 bg-destructive/10 text-destructive"
                   }
                 >
                   {isActive
@@ -270,7 +270,7 @@ export default function HealthPassportPage() {
                       : "Token Expired"}
                 </Badge>
                 {passport ? (
-                  <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
+                  <p className="mt-1 text-center text-[11px] text-muted-foreground">
                     Expires: {new Date(passport.expiresAt).toLocaleDateString()}
                   </p>
                 ) : null}
@@ -309,10 +309,9 @@ export default function HealthPassportPage() {
                       {profile?.conditions
                         .map(
                           (c) =>
-                            `${c.name} [${
-                              c.verification === "CLINICIAN_VERIFIED"
-                                ? "Verified"
-                                : "Patient-Reported"
+                            `${c.name} [${c.verification === "CLINICIAN_VERIFIED"
+                              ? "Verified"
+                              : "Patient-Reported"
                             }]`
                         )
                         .join("; ") || "None listed"}
@@ -358,7 +357,7 @@ export default function HealthPassportPage() {
                 ) : null}
 
                 {passport?.shareScope.showImportantNotes &&
-                profile?.importantNotes ? (
+                  profile?.importantNotes ? (
                   <div className="rounded-md border border-border p-2.5">
                     <p className="font-semibold text-foreground">
                       Important Patient Notes

@@ -297,8 +297,8 @@ export default function DashboardPage() {
               ))}
             </div>
           </CardHeader>
-          <CardContent className="flex-1">
-            <div className="h-64 w-full lg:h-full lg:min-h-64">
+          <CardContent>
+            <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={profile?.vitalsHistory || []}
@@ -367,11 +367,10 @@ export default function DashboardPage() {
                 : "QR holds a revocable token URL only—no raw medical data embedded."}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-3">
+          <CardContent className="flex flex-col items-center gap-3">
             <QrCodePreview
               value={verifyUrl}
-              size={280}
-              fullWidth
+              size={148}
               disabled={!passportActive}
             />
             <div className="w-full space-y-1.5 rounded-lg bg-[#F5F8FC] p-3 text-xs dark:bg-muted/40">
