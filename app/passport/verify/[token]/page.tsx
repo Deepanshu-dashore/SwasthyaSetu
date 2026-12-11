@@ -69,16 +69,19 @@ export default function PassportVerifyPage() {
     demoPinHint?: string
   } | null>(null)
 
-  const [responderName, setResponderName] = React.useState("Dr. Ananya (ER Demo)")
+  const [responderName, setResponderName] = React.useState("")
   const [responderRole, setResponderRole] = React.useState<
-    "EMS_PARAMEDIC" | "ER_DOCTOR" | "CAREGIVER" | "COORDINATOR"
+    "EMS_PARAMEDIC" | "ER_DOCTOR" | "CAREGIVER" | "COORDINATOR" | "OTHER"
   >("ER_DOCTOR")
+  const [customResponderRole, setCustomResponderRole] = React.useState("")
   const [pin, setPin] = React.useState("")
   const [emergencyOverride, setEmergencyOverride] = React.useState(false)
   const [verifying, setVerifying] = React.useState(false)
 
   const [verifiedData, setVerifiedData] = React.useState<{
     accessMethod: string
+    responderName?: string
+    responderRole?: string
     accessedAt: string
     disclaimer: string
     emergencyProfile: VerifiedEmergencyProfile
@@ -105,8 +108,12 @@ export default function PassportVerifyPage() {
 
   async function handleVerify(e: React.FormEvent) {
     e.preventDefault()
-    if (!responderName.trim()) {
-      toast.error("Enter responder name or badge identifier.")
+    if (!responderName.trim() || responderName.trim().length < 2) {
+      toast.error("Please enter a custom responder name (at least 2 characters).")
+      return
+    }
+    if (responderRole === "OTHER" && !customResponderRole.trim()) {
+      toast.error("Please specify the custom responder role or organization.")
       return
     }
     setVerifying(true)
@@ -118,6 +125,8 @@ export default function PassportVerifyPage() {
           pin: pin.trim(),
           responderName: responderName.trim(),
           responderRole,
+          customResponderRole:
+            responderRole === "OTHER" ? customResponderRole.trim() : undefined,
           emergencyOverride,
         }),
       })
@@ -206,11 +215,22 @@ export default function PassportVerifyPage() {
               <form onSubmit={handleVerify} className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="resp-name" className="text-xs">
-                      Responder Name / Badge ID <span className="text-[#D92D20]">*</span>
-                    </Label>
+                    <div className="flex items-center justify-between gap-2">
+                      <Label htmlFor="resp-name" className="text-xs">
+                        Custom Responder Name / Badge ID{" "}
+                        <span className="text-[#D92D20]">*</span>
+                      </Label>
+                      <button
+                        type="button"
+                        onClick={() => setResponderName("Dr. Ananya (ER Demo)")}
+                        className="text-[11px] font-medium text-[#1769AA] hover:underline"
+                      >
+                        Use Demo Name
+                      </button>
+                    </div>
                     <Input
                       id="resp-name"
+                      placeholder="Enter custom responder name (e.g., Dr. Mehta / EMS-108)"
                       value={responderName}
                       onChange={(e) => setResponderName(e.target.value)}
                     />
@@ -229,6 +249,7 @@ export default function PassportVerifyPage() {
                               | "ER_DOCTOR"
                               | "CAREGIVER"
                               | "COORDINATOR"
+                              | "OTHER"
                           )
                       }}
                     >
@@ -240,10 +261,26 @@ export default function PassportVerifyPage() {
                         <SelectItem value="EMS_PARAMEDIC">EMS / Paramedic</SelectItem>
                         <SelectItem value="COORDINATOR">Care Coordinator</SelectItem>
                         <SelectItem value="CAREGIVER">Authorized Caregiver</SelectItem>
+                        <SelectItem value="OTHER">Custom / Other Role</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
+
+                {responderRole === "OTHER" ? (
+                  <div className="space-y-1.5">
+                    <Label htmlFor="resp-custom-role" className="text-xs">
+                      Custom Responder Role / Organization{" "}
+                      <span className="text-[#D92D20]">*</span>
+                    </Label>
+                    <Input
+                      id="resp-custom-role"
+                      placeholder="e.g., Blood Bank Coordinator, Police, Volunteer"
+                      value={customResponderRole}
+                      onChange={(e) => setCustomResponderRole(e.target.value)}
+                    />
+                  </div>
+                ) : null}
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
@@ -302,6 +339,12 @@ export default function PassportVerifyPage() {
                 <p className="text-xs text-white/85">
                   {verifiedData.emergencyProfile.city}
                 </p>
+                {verifiedData.responderName ? (
+                  <p className="mt-1 text-[11px] text-white/90">
+                    Accessed by: <span className="font-semibold">{verifiedData.responderName}</span>
+                    {verifiedData.responderRole ? ` (${verifiedData.responderRole})` : ""}
+                  </p>
+                ) : null}
               </div>
               {verifiedData.emergencyProfile.bloodGroup ? (
                 <div className="text-right">

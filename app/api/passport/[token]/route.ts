@@ -9,8 +9,15 @@ import {
 
 const verifyAccessSchema = z.object({
   pin: z.string().optional(),
-  responderName: z.string().min(2).max(100),
-  responderRole: z.enum(["EMS_PARAMEDIC", "ER_DOCTOR", "CAREGIVER", "COORDINATOR"]),
+  responderName: z.string().trim().min(2).max(100),
+  responderRole: z.enum([
+    "EMS_PARAMEDIC",
+    "ER_DOCTOR",
+    "CAREGIVER",
+    "COORDINATOR",
+    "OTHER",
+  ]),
+  customResponderRole: z.string().trim().max(80).optional(),
   emergencyOverride: z.boolean().default(false),
 })
 
@@ -114,11 +121,15 @@ export async function POST(
 
     const { db, passport } = result
     const pinMatches = parsed.data.pin?.trim() === passport.verificationPin
+    const roleDisplay =
+      parsed.data.responderRole === "OTHER" && parsed.data.customResponderRole
+        ? parsed.data.customResponderRole
+        : parsed.data.responderRole
 
     if (!pinMatches && !parsed.data.emergencyOverride) {
       appendAuditLog(db, {
         actorId: `responder-${parsed.data.responderRole.toLowerCase()}`,
-        actorLabel: `${parsed.data.responderName} (${parsed.data.responderRole})`,
+        actorLabel: `${parsed.data.responderName} (${roleDisplay})`,
         action: "PASSPORT_FAILED_PIN",
         details: "Failed PIN verification attempt on QR Health Passport.",
       })
@@ -134,7 +145,7 @@ export async function POST(
 
     appendAuditLog(db, {
       actorId: `responder-${parsed.data.responderRole.toLowerCase()}`,
-      actorLabel: `${parsed.data.responderName} (${parsed.data.responderRole})`,
+      actorLabel: `${parsed.data.responderName} (${roleDisplay})`,
       action: "PASSPORT_VERIFIED_ACCESS",
       details: pinMatches
         ? "Verified PIN and accessed limited emergency passport fields."
@@ -148,6 +159,8 @@ export async function POST(
     return NextResponse.json({
       verified: true,
       accessMethod: pinMatches ? "PIN_VERIFIED" : "EMERGENCY_OVERRIDE",
+      responderName: parsed.data.responderName,
+      responderRole: roleDisplay,
       accessedAt: passport.lastAccessedAt,
       expiresAt: passport.expiresAt,
       disclaimer:
