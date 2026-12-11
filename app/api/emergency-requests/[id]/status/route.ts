@@ -10,6 +10,9 @@ import {
 
 const updateStatusSchema = z.object({
   status: z.enum(["OPEN", "IN_PROGRESS", "FULFILLED", "CLOSED", "CANCELLED"]),
+  receivedFromType: z.enum(["DONOR", "ORGANIZATION"]).nullable().optional(),
+  receivedFromName: z.string().max(160).optional(),
+  receivedNotes: z.string().max(400).optional(),
 })
 
 export async function PATCH(
@@ -39,14 +42,35 @@ export async function PATCH(
       )
     }
 
+    const now = new Date().toISOString()
     item.status = parsed.data.status
-    item.updatedAt = new Date().toISOString()
+    item.updatedAt = now
+
+    if (parsed.data.status === "FULFILLED") {
+      item.fulfilledAt = item.fulfilledAt || now
+      if (parsed.data.receivedFromType !== undefined) {
+        item.receivedFromType = parsed.data.receivedFromType
+      }
+      if (parsed.data.receivedFromName !== undefined) {
+        item.receivedFromName = parsed.data.receivedFromName.trim()
+      }
+      if (parsed.data.receivedNotes !== undefined) {
+        item.receivedNotes = parsed.data.receivedNotes.trim()
+      }
+    } else if (parsed.data.status === "OPEN" || parsed.data.status === "IN_PROGRESS") {
+      item.fulfilledAt = null
+    }
+
+    const sourceSummary =
+      item.status === "FULFILLED" && item.receivedFromType
+        ? ` (received via ${item.receivedFromType}${item.receivedFromName ? `: ${item.receivedFromName}` : ""})`
+        : ""
 
     appendAuditLog(db, {
       actorId: DEMO_USER_ID,
       actorLabel: "Patient (Self)",
       action: "EMERGENCY_STATUS_UPDATED",
-      details: `Updated emergency request ${item.id} status to ${item.status}.`,
+      details: `Updated blood request ${item.id} status to ${item.status}${sourceSummary}.`,
     })
 
     writeDatabase(db)

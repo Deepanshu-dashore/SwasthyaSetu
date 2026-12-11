@@ -16,6 +16,8 @@ export type EmergencyStatus =
   | "CLOSED"
   | "CANCELLED"
 
+export type BloodFulfillmentSource = "DONOR" | "ORGANIZATION"
+
 export type RecordCategory =
   | "PRESCRIPTION"
   | "LAB_REPORT"
@@ -146,6 +148,12 @@ export interface EmergencyRequest {
   moderationStatus: "VERIFIED" | "PENDING_REVIEW"
   notes: string
   status: EmergencyStatus
+  triggerCount?: number
+  lastTriggeredAt?: string | null
+  receivedFromType?: BloodFulfillmentSource | null
+  receivedFromName?: string
+  receivedNotes?: string
+  fulfilledAt?: string | null
   createdAt: string
   updatedAt: string
 }
@@ -203,8 +211,9 @@ export interface AuditLog {
   | "PASSPORT_FAILED_PIN"
   | "PASSPORT_REVOKED"
   | "EMERGENCY_REQUEST_CREATED"
+  | "EMERGENCY_TRIGGER_SENT"
   | "EMERGENCY_STATUS_UPDATED"
-    | "EMERGENCY_SOS_SENT"
+  | "EMERGENCY_SOS_SENT"
   details: string
   createdAt: string
 }

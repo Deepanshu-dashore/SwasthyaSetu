@@ -138,21 +138,21 @@ const MODULE_GUIDES: ModuleGuide[] = [
   {
     id: "emergency-blood",
     badge: "Module 4 • Core MVP",
-    title: "Emergency Assistance & Blood Request Workflow",
-    hindiTitle: "आपातकालीन सहायता और रक्त अनुरोध",
+    title: "Emergency Assistance & Blood Request Triggers",
+    hindiTitle: "आपातकालीन सहायता और रक्त अनुरोध ट्रिगर",
     route: "/emergency/request",
     secondaryRoute: { label: "My Requests", href: "/emergency/requests" },
     icon: Droplets,
     purpose:
-      "Coordinate urgent blood requests with anti-fake moderation checks, status tracking, and official blood bank resources.",
+      "Create verified blood request triggers for donors & organizations, let the person in need update status once blood is received, and pave the way for future blood bank & hospital fulfillment.",
     whatWeBuilt: [
-      "Blood Request form requiring blood group, units, urgency, hospital location, contact phone, Hospital Reference ID, and anti-abuse attestation.",
-      "Official resource links (e-RaktKosh MoHFW, NBTC, 108/112 helpline) alongside a clearly badged SAMPLE DATA ONLY regional directory.",
-      "Request tracker (/emergency/requests) supporting lifecycle updates (OPEN -> IN_PROGRESS -> FULFILLED / CLOSED / CANCELLED) and one-click shareable coordination cards.",
+      "Trigger-only Blood Request form requiring blood group, units, urgency, hospital location, contact phone, Hospital Reference ID, and anti-abuse attestation.",
+      "One-click trigger alert dispatch (WhatsApp, SMS, Share / Copy) plus donor/organization fulfillment confirmation when marking blood received.",
+      "Official resource links (e-RaktKosh MoHFW, NBTC, 108/112 helpline), SAMPLE DATA ONLY regional directory, and Future Roadmap for direct blood bank & hospital connections.",
     ],
     howToUse: [
-      "Open Emergency Assistance -> Blood Request (/emergency/request), choose Blood Group and Hospital Reference ID, tick the attestation, and submit.",
-      "Track your submission in My Requests (/emergency/requests), update status to In Progress or Fulfilled, or copy the share card.",
+      "Open Emergency Assistance -> Blood Request (/emergency/request), choose Blood Group and Hospital Reference ID, tick the attestation, and create a blood request trigger.",
+      "In My Requests (/emergency/requests), dispatch the trigger to donors/organizations and click 'Blood Received (Donor / Org)' once blood is received to update status.",
     ],
   },
   {
@@ -631,7 +631,7 @@ export default function ProjectOverviewPage() {
                   <span>POST /api/ai/explain-report • explain-medicine</span>
                   <span>GET/POST/PATCH/DEL /api/passport</span>
                   <span>GET/POST /api/passport/[token]</span>
-                  <span>GET/POST /api/emergency-requests</span>
+                  <span>GET/POST /api/emergency-requests • POST /:id/trigger</span>
                   <span>PATCH /api/emergency-requests/[id]/status</span>
                 </div>
               </div>

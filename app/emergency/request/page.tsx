@@ -4,9 +4,11 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { toast } from "@/components/ui/sonner"
 import {
+  BellRing,
   Building2,
   Droplets,
   ExternalLink,
+  Hospital,
   PhoneCall,
   ShieldCheck,
   Siren,
@@ -77,7 +79,7 @@ export default function BloodRequestPage() {
     }
     if (!attestation) {
       toast.error(
-        "Please complete the anti-abuse verification attestation before submitting."
+        "Please complete the anti-abuse verification attestation before creating the trigger."
       )
       return
     }
@@ -99,11 +101,19 @@ export default function BloodRequestPage() {
       })
       if (!res.ok) {
         const err = await res.json().catch(() => ({}))
-        toast.error(err.error || "Could not create request.")
+        toast.error(err.error || "Could not create blood request trigger.")
         return
       }
-      toast.success("Emergency request created and routed through verification.")
-      router.push("/emergency/requests")
+      const data = await res.json().catch(() => null)
+      toast.success(
+        "Blood request trigger created. Share it with donors/organizations and update status once blood is received."
+      )
+      const createdId = data?.request?.id
+      router.push(
+        createdId
+          ? `/emergency/requests?created=${encodeURIComponent(createdId)}`
+          : "/emergency/requests"
+      )
     } finally {
       setSubmitting(false)
     }
@@ -114,35 +124,46 @@ export default function BloodRequestPage() {
       pageTitle={t.nav.bloodRequest}
       pageSubtitle={
         language === "hi"
-          ? "अस्पताल सत्यापन संदर्भ के साथ रक्त सहायता अनुरोध बनाएं।"
-          : "Submit a blood request with hospital requisition verification."
+          ? "रक्त अनुरोध ट्रिगर बनाएं — डोनर या संगठन से रक्त मिलने के बाद स्थिति अपडेट करें।"
+          : "Create a blood request trigger to alert donors & organizations, then update status once blood is received."
       }
     >
       <SafetyBanner
         tone="warning"
         title={
           language === "hi"
-            ? "लाइव ब्लड स्टॉक सूचना"
-            : "Blood Stock Disclaimer"
+            ? "केवल ट्रिगर समन्वय — स्वास्थ्यसेतु सीधे रक्त प्रदान नहीं करता"
+            : "Trigger-Only Coordination — SwasthyaSetu Does Not Provide Blood"
         }
         message={
           language === "hi"
-            ? "स्वास्थ्यसेतु में लाइव ब्लड स्टॉक नहीं है। लाइव उपलब्धता के लिए e-RaktKosh देखें या 108/112 पर कॉल करें।"
-            : "SwasthyaSetu does not hold live blood inventory. Verify live stock via e-RaktKosh below or call 108 / 112."
+            ? "स्वास्थ्यसेतु रक्त का स्टॉक नहीं रखता या सीधे रक्त प्रदान नहीं करता। यह केवल एक सत्यापित रक्त अनुरोध ट्रिगर बनाता है जिसे आप डोनर और संगठनों को भेज सकते हैं। रक्त मिलने के बाद 'मेरे अनुरोध' में स्थिति अपडेट करें। भविष्य में रक्त की पूर्ति के लिए ब्लड बैंकों और अस्पतालों को जोड़ा जाएगा।"
+            : "SwasthyaSetu does not hold inventory or supply blood directly. We create a verified blood request trigger that you can share with donors and organizations, and the person in need updates the status after receiving blood. For live stock, check e-RaktKosh or dial 108 / 112."
         }
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="min-w-0 border-border bg-card shadow-xs lg:col-span-7">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <Droplets className="size-4 text-[#D92D20]" />
-              {language === "hi"
-                ? "नया रक्त / आपातकालीन सहायता अनुरोध"
-                : "New Blood Assistance Request"}
-            </CardTitle>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                <Droplets className="size-4 text-[#D92D20]" />
+                {language === "hi"
+                  ? "नया रक्त अनुरोध ट्रिगर बनाएं"
+                  : "Create Blood Request Trigger"}
+              </CardTitle>
+              <Badge
+                variant="outline"
+                className="border-rose-200 bg-rose-50 text-[10px] font-semibold text-[#B42318]"
+              >
+                <BellRing className="mr-1 size-3" />
+                TRIGGER ALERT ONLY
+              </Badge>
+            </div>
             <CardDescription className="text-xs">
-              Tracked in My Requests.
+              {language === "hi"
+                ? "ट्रिगर बनने के बाद आप इसे डोनर/संगठनों को भेज सकते हैं और रक्त मिलने पर स्थिति अपडेट कर सकते हैं।"
+                : "Creates a shareable trigger alert tracked in My Requests until fulfilled by any donor or organization."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -247,7 +268,7 @@ export default function BloodRequestPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="er-phone" className="text-xs">
-                    Coordinator / Family Contact Phone{" "}
+                    Person-in-Need / Family Coordinator Phone{" "}
                     <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
@@ -277,7 +298,7 @@ export default function BloodRequestPage() {
                 <Textarea
                   id="er-notes"
                   rows={3}
-                  placeholder="Ward number, blood component (PRBC/Platelets), or coordinator instructions..."
+                  placeholder="Ward number, blood component (PRBC/Platelets), or instructions for responding donors/organizations..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
@@ -289,7 +310,7 @@ export default function BloodRequestPage() {
                   onCheckedChange={(c) => setAttestation(Boolean(c))}
                 />
                 <span className="leading-snug text-foreground">
-                  I confirm this is a genuine coordination request backed by a valid hospital requisition reference.{" "}
+                  I confirm this is a genuine blood request trigger backed by a valid hospital requisition reference, and I will update the request status once blood is received from a donor or organization.{" "}
                   <span className="text-[#D92D20]">*</span>
                 </span>
               </label>
@@ -303,14 +324,53 @@ export default function BloodRequestPage() {
                 {submitting
                   ? t.common.loading
                   : language === "hi"
-                    ? "सत्यापित रक्त अनुरोध सबमिट करें"
-                    : "Submit Verified Blood Request"}
+                    ? "रक्त अनुरोध ट्रिगर बनाएं"
+                    : "Create Blood Request Trigger"}
               </Button>
             </form>
           </CardContent>
         </Card>
 
         <div className="space-y-4 lg:col-span-5">
+          <Card className="border-[#1769AA]/30 bg-[#EEF5FC]/70 shadow-xs dark:bg-muted/20">
+            <CardHeader className="pb-2">
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#1769AA]">
+                  <Hospital className="size-4" />
+                  {language === "hi"
+                    ? "भविष्य रोडमैप: ब्लड बैंक और अस्पताल जुड़ाव"
+                    : "Future Fulfillment: Blood Banks & Hospitals"}
+                </CardTitle>
+                <Badge className="bg-[#1769AA] text-[10px] text-white">
+                  FUTURE ROADMAP
+                </Badge>
+              </div>
+              <CardDescription className="text-xs">
+                {language === "hi"
+                  ? "कैसे अनुरोध अभी काम करते हैं और आगे कैसे जुड़ेंगे।"
+                  : "How blood triggers work today vs. upcoming fulfillment integrations."}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2 text-xs text-muted-foreground">
+              <div className="rounded-lg border border-border bg-card p-2.5">
+                <p className="font-semibold text-foreground">
+                  1. Current Release — Trigger & Self-Status Update
+                </p>
+                <p className="mt-0.5">
+                  SwasthyaSetu creates a verified request trigger that you share with individual donors and organizations. After receiving blood, you update your request status in My Requests.
+                </p>
+              </div>
+              <div className="rounded-lg border border-dashed border-[#1769AA]/40 bg-card p-2.5">
+                <p className="font-semibold text-[#1769AA]">
+                  2. Future Phase — Connected Blood Banks & Hospitals
+                </p>
+                <p className="mt-0.5">
+                  We will connect licensed blood banks and partner hospitals directly to SwasthyaSetu for live stock routing and direct blood fulfillment.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
           <Card className="border-border bg-card shadow-xs">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base font-semibold">
@@ -390,7 +450,7 @@ export default function BloodRequestPage() {
                 </Badge>
               </div>
               <CardDescription className="text-xs">
-                Sample directory only — not live stock.
+                Sample directory only — direct hospital & blood bank integration coming soon.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2.5 text-xs">

@@ -252,7 +252,7 @@ export default function DashboardPage() {
               className="inline-flex items-center gap-1 text-xs font-medium text-[#1769AA] hover:underline"
             >
               <span>
-                {language === "hi" ? "स्थिति ट्रैक करें" : "Track active blood requests"}
+                {language === "hi" ? "रक्त ट्रिगर और स्थिति ट्रैक करें" : "Track blood triggers & status"}
               </span>
               <ArrowRight className="size-3" />
             </Link>

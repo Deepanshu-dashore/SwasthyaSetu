@@ -25,6 +25,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { HeaderSosButton } from "@/components/header-sos-button"
 import { useLanguage } from "@/components/language-provider"
 import { Button } from "@/components/ui/button"
 import {
@@ -401,13 +402,7 @@ export function AppShell({
               <span>{t.common.requestBlood}</span>
             </Link>
 
-            <Link
-              href="/emergency/sos"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D92D20] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B42318]"
-            >
-              <Siren className="size-3.5" />
-              <span>{t.common.sosButton}</span>
-            </Link>
+            <HeaderSosButton label={t.common.sosButton} />
           </div>
         </header>
 

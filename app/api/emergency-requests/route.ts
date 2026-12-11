@@ -67,6 +67,12 @@ export async function POST(request: Request) {
       moderationStatus: hasValidRef ? "VERIFIED" : "PENDING_REVIEW",
       notes: parsed.data.notes,
       status: "OPEN",
+      triggerCount: 1,
+      lastTriggeredAt: now,
+      receivedFromType: null,
+      receivedFromName: "",
+      receivedNotes: "",
+      fulfilledAt: null,
       createdAt: now,
       updatedAt: now,
     }
@@ -77,7 +83,7 @@ export async function POST(request: Request) {
       actorId: DEMO_USER_ID,
       actorLabel: "Patient (Self)",
       action: "EMERGENCY_REQUEST_CREATED",
-      details: `Created ${created.urgency} blood request (${created.bloodGroup}, ${created.unitsNeeded} unit(s)) at ${created.hospitalName}.`,
+      details: `Created ${created.urgency} blood request trigger (${created.bloodGroup}, ${created.unitsNeeded} unit(s)) at ${created.hospitalName}.`,
     })
 
     writeDatabase(db)
