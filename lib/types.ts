@@ -173,23 +173,38 @@ export interface AIAnalysis {
   createdAt: string
 }
 
+export interface SOSEvent {
+  id: string
+  patientId: string
+  channel: "CALL" | "MESSAGE" | "SOS_BROADCAST"
+  recipients: string[]
+  locationLabel: string
+  latitude: number | null
+  longitude: number | null
+  mapUrl: string
+  pdfIncluded: boolean
+  notes: string
+  createdAt: string
+}
+
 export interface AuditLog {
   id: string
   patientId: string
   actorId: string
   actorLabel: string
   action:
-    | "PROFILE_UPDATED"
-    | "RECORD_UPLOADED"
-    | "RECORD_VIEWED"
-    | "AI_CONSENT_GRANTED"
-    | "AI_EXPLANATION_RUN"
-    | "PASSPORT_GENERATED"
-    | "PASSPORT_VERIFIED_ACCESS"
-    | "PASSPORT_FAILED_PIN"
-    | "PASSPORT_REVOKED"
-    | "EMERGENCY_REQUEST_CREATED"
-    | "EMERGENCY_STATUS_UPDATED"
+  | "PROFILE_UPDATED"
+  | "RECORD_UPLOADED"
+  | "RECORD_VIEWED"
+  | "AI_CONSENT_GRANTED"
+  | "AI_EXPLANATION_RUN"
+  | "PASSPORT_GENERATED"
+  | "PASSPORT_VERIFIED_ACCESS"
+  | "PASSPORT_FAILED_PIN"
+  | "PASSPORT_REVOKED"
+  | "EMERGENCY_REQUEST_CREATED"
+  | "EMERGENCY_STATUS_UPDATED"
+    | "EMERGENCY_SOS_SENT"
   details: string
   createdAt: string
 }

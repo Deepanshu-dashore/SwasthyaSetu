@@ -9,6 +9,7 @@ import type {
   MedicalRecord,
   PassportShareScope,
   PatientProfile,
+  SOSEvent,
 } from "@/lib/types"
 
 export const DEMO_USER_ID = "demo-user-001"
@@ -19,6 +20,7 @@ export interface SwasthyaDatabase {
   records: MedicalRecord[]
   passport: HealthPassport | null
   emergencyRequests: EmergencyRequest[]
+  sosEvents?: SOSEvent[]
   aiAnalyses: AIAnalysis[]
   auditLogs: AuditLog[]
 }
@@ -258,6 +260,7 @@ function createInitialSeed(): SwasthyaDatabase {
         updatedAt: "2026-10-15T10:00:00.000Z",
       },
     ],
+    sosEvents: [],
     aiAnalyses: [
       {
         id: "ai-001",

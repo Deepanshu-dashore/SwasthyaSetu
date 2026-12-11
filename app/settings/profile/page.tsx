@@ -157,7 +157,7 @@ export default function ProfileSettingsPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="prof-name" className="text-xs">
-                    Full Name
+                    Full Name <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
                     id="prof-name"
@@ -200,7 +200,10 @@ export default function ProfileSettingsPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Blood Group (Patient-Reported)</Label>
+                  <Label className="text-xs">
+                    Blood Group (Patient-Reported){" "}
+                    <span className="text-[#D92D20]">*</span>
+                  </Label>
                   <Select
                     value={bloodGroup}
                     onValueChange={(v) => {
@@ -261,19 +264,19 @@ export default function ProfileSettingsPage() {
             <form onSubmit={addContact} className="space-y-2">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Input
-                  placeholder="Contact Name"
+                  placeholder="Contact Name *"
                   value={ecName}
                   onChange={(e) => setEcName(e.target.value)}
                 />
                 <Input
-                  placeholder="Relationship"
+                  placeholder="Relationship *"
                   value={ecRelation}
                   onChange={(e) => setEcRelation(e.target.value)}
                 />
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
-                  placeholder="Phone (+91 ...)"
+                  placeholder="Phone * (+91 ...)"
                   value={ecPhone}
                   onChange={(e) => setEcPhone(e.target.value)}
                 />

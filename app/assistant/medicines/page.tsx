@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { toast } from "@/components/ui/sonner"
 import {
   AlertTriangle,
@@ -46,6 +47,7 @@ export default function MedicineInfoPage() {
   const outputLang = outputLangOverride ?? language
   const [consentAccepted, setConsentAccepted] = React.useState(false)
   const [result, setResult] = React.useState<MedicineInfoResult | null>(null)
+  const [addedToHistory, setAddedToHistory] = React.useState(false)
   const [loading, setLoading] = React.useState(false)
 
   React.useEffect(() => {
@@ -90,6 +92,12 @@ export default function MedicineInfoPage() {
       }
       const d = await res.json()
       setResult(d.medicine)
+      setAddedToHistory(Boolean(d.addedToMedications || d.medication))
+      if (d.addedToMedications) {
+        toast.success(
+          `Added "${d.medicine.medicineName}" to Current Medications in Health History.`
+        )
+      }
     } finally {
       setLoading(false)
     }
@@ -151,7 +159,7 @@ export default function MedicineInfoPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="med-search" className="text-xs">
-                Medicine Name
+                Medicine Name <span className="text-[#D92D20]">*</span>
               </Label>
               <div className="relative">
                 <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
@@ -189,7 +197,8 @@ export default function MedicineInfoPage() {
                 onCheckedChange={(c) => setConsentAccepted(Boolean(c))}
               />
               <span className="leading-snug text-foreground">
-                I understand this is educational information (not medical advice) and consent to AI-assisted lookup.
+                I understand this is educational information (not medical advice) and consent to AI-assisted lookup.{" "}
+                <span className="text-[#D92D20]">*</span>
               </span>
             </label>
 
@@ -222,11 +231,23 @@ export default function MedicineInfoPage() {
                       Generic: {result.genericName} • {result.category}
                     </CardDescription>
                   </div>
-                  <Badge variant="outline" className="text-[11px]">
-                    {result.mode === "GEMINI_LIVE"
-                      ? "Gemini API Live"
-                      : "Reference Fallback"}
-                  </Badge>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {addedToHistory ? (
+                      <Link
+                        href="/history"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#16A6A1]/40 bg-[#E7F6F5] px-2.5 py-1 text-[11px] font-medium text-[#0E6F6B] hover:bg-[#E7F6F5]/80"
+                      >
+                        {language === "hi"
+                          ? "स्वास्थ्य इतिहास में जोड़ा गया →"
+                          : "In Current Medications →"}
+                      </Link>
+                    ) : null}
+                    <Badge variant="outline" className="text-[11px]">
+                      {result.mode === "GEMINI_LIVE"
+                        ? "Gemini API Live"
+                        : "Reference Fallback"}
+                    </Badge>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4 pt-5 text-xs">

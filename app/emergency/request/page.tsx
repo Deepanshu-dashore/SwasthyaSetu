@@ -149,7 +149,9 @@ export default function BloodRequestPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Required Blood Group</Label>
+                  <Label className="text-xs">
+                    Required Blood Group <span className="text-[#D92D20]">*</span>
+                  </Label>
                   <Select
                     value={bloodGroup}
                     onValueChange={(v) => {
@@ -172,7 +174,9 @@ export default function BloodRequestPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Units Needed</Label>
+                  <Label className="text-xs">
+                    Units Needed <span className="text-[#D92D20]">*</span>
+                  </Label>
                   <Select
                     value={unitsNeeded}
                     onValueChange={(v) => {
@@ -193,7 +197,9 @@ export default function BloodRequestPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Urgency Level</Label>
+                  <Label className="text-xs">
+                    Urgency Level <span className="text-[#D92D20]">*</span>
+                  </Label>
                   <Select
                     value={urgency}
                     onValueChange={(v) => {
@@ -216,7 +222,7 @@ export default function BloodRequestPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="er-hosp" className="text-xs">
-                    Hospital Name
+                    Hospital Name <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
                     id="er-hosp"
@@ -227,7 +233,7 @@ export default function BloodRequestPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="er-loc" className="text-xs">
-                    City / Ward Location
+                    City / Ward Location <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
                     id="er-loc"
@@ -241,7 +247,8 @@ export default function BloodRequestPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="er-phone" className="text-xs">
-                    Coordinator / Family Contact Phone
+                    Coordinator / Family Contact Phone{" "}
+                    <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
                     id="er-phone"
@@ -251,7 +258,8 @@ export default function BloodRequestPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="er-ref" className="text-xs">
-                    Hospital Slip / Verification Reference ID
+                    Hospital Slip / Verification Reference ID{" "}
+                    <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
                     id="er-ref"
@@ -281,7 +289,8 @@ export default function BloodRequestPage() {
                   onCheckedChange={(c) => setAttestation(Boolean(c))}
                 />
                 <span className="leading-snug text-foreground">
-                  I confirm this is a genuine coordination request backed by a valid hospital requisition reference.
+                  I confirm this is a genuine coordination request backed by a valid hospital requisition reference.{" "}
+                  <span className="text-[#D92D20]">*</span>
                 </span>
               </label>
 

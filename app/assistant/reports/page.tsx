@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   FileText,
   HelpCircle,
+  Save,
   ShieldAlert,
   Sparkles,
 } from "lucide-react"
@@ -58,6 +59,8 @@ function ReportExplainerInner() {
     null
   )
   const [loading, setLoading] = React.useState(false)
+  const [savingId, setSavingId] = React.useState<string | null>(null)
+  const [savedIds, setSavedIds] = React.useState<Record<string, boolean>>({})
 
   React.useEffect(() => {
     async function load() {
@@ -141,6 +144,56 @@ function ReportExplainerInner() {
       toast.success("AI explanation generated with clinical safety notices.")
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleSaveAnalysis(analysis: AIAnalysis) {
+    if (savedIds[analysis.id]) {
+      toast.info("This report explanation is already saved to Medical Records.")
+      return
+    }
+    setSavingId(analysis.id)
+    try {
+      const formattedText = [
+        analysis.summary,
+        "",
+        ...analysis.findings.map(
+          (f) => `${f.parameter}: ${f.value} (${f.status}) - ${f.explanation}`
+        ),
+        "",
+        ...analysis.doctorQuestions.map((q, i) => `Q${i + 1}: ${q}`),
+      ].join("\n")
+
+      const res = await fetch("/api/medical-records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: analysis.subjectTitle.includes("(AI Summary)")
+            ? analysis.subjectTitle
+            : `${analysis.subjectTitle} (AI Summary)`,
+          category: "LAB_REPORT",
+          fileName: `${analysis.id}_summary.txt`,
+          mimeType: "text/plain",
+          language: analysis.language,
+          recordDate: new Date().toISOString().slice(0, 10),
+          hospitalOrLab: "AI Report Explainer",
+          extractedText: formattedText.slice(0, 9500),
+          ocrConfirmed: true,
+        }),
+      })
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        toast.error(err.error || "Failed to save report explanation.")
+        return
+      }
+      const data = await res.json()
+      if (data.record) {
+        setRecords((prev) => [data.record, ...prev])
+      }
+      setSavedIds((prev) => ({ ...prev, [analysis.id]: true }))
+      toast.success("Saved report explanation to Medical Records.")
+    } finally {
+      setSavingId(null)
     }
   }
 
@@ -239,7 +292,7 @@ function ReportExplainerInner() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="rep-text" className="text-xs">
-                    Confirmed Report Text
+                    Confirmed Report Text <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Textarea
                     id="rep-text"
@@ -258,7 +311,8 @@ function ReportExplainerInner() {
                   <span className="leading-snug text-foreground">
                     {language === "hi"
                       ? "मैं स्पष्ट सहमति देता/देती हूँ कि इस पुष्ट किए गए दस्तावेज़ पाठ को सरल AI व्याख्या के लिए प्रोसेस किया जाए (लॉग में सहेजा नहीं जाएगा)।"
-                      : "I explicitly consent to processing this confirmed text via AI for educational explanation. Raw document text is not stored in logs."}
+                      : "I explicitly consent to processing this confirmed text via AI for educational explanation. Raw document text is not stored in logs."}{" "}
+                    <span className="text-[#D92D20]">*</span>
                   </span>
                 </label>
 
@@ -285,29 +339,65 @@ function ReportExplainerInner() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              {analyses.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveAnalysis(item)}
-                  className={`flex w-full items-center justify-between rounded-lg border p-2.5 text-left text-xs transition-colors ${
-                    activeAnalysis?.id === item.id
-                      ? "border-[#1769AA] bg-[#EEF5FC] dark:bg-sky-950/40"
-                      : "border-border hover:bg-muted/40"
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <p className="truncate font-medium text-foreground">
-                      {item.subjectTitle}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {item.language.toUpperCase()} •{" "}
-                      {new Date(item.createdAt).toLocaleDateString()}
-                    </p>
+              {analyses.map((item) => {
+                const isSaved = Boolean(savedIds[item.id])
+                const isSaving = savingId === item.id
+                return (
+                  <div
+                    key={item.id}
+                    className={`flex items-center justify-between gap-2 rounded-lg border p-2.5 text-xs transition-colors ${
+                      activeAnalysis?.id === item.id
+                        ? "border-[#1769AA] bg-[#EEF5FC] dark:bg-sky-950/40"
+                        : "border-border hover:bg-muted/40"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveAnalysis(item)}
+                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                    >
+                      <FileText className="size-3.5 shrink-0 text-[#1769AA]" />
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-foreground">
+                          {item.subjectTitle}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          {item.language.toUpperCase()} •{" "}
+                          {new Date(item.createdAt).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </button>
+                    <Button
+                      type="button"
+                      size="xs"
+                      variant={isSaved ? "outline" : "default"}
+                      disabled={isSaving}
+                      onClick={() => void handleSaveAnalysis(item)}
+                      className={
+                        isSaved
+                          ? "shrink-0 gap-1 border-[#16A6A1]/40 bg-[#E7F6F5] text-[11px] text-[#0E6F6B] hover:bg-[#E7F6F5]"
+                          : "shrink-0 gap-1 bg-[#1769AA] text-[11px] text-white hover:bg-[#1769AA]/90"
+                      }
+                    >
+                      {isSaved ? (
+                        <>
+                          <CheckCircle2 className="size-3" />
+                          {language === "hi" ? "सहेजा गया" : "Saved"}
+                        </>
+                      ) : (
+                        <>
+                          <Save className="size-3" />
+                          {isSaving
+                            ? t.common.loading
+                            : language === "hi"
+                              ? "सहेजें"
+                              : "Save"}
+                        </>
+                      )}
+                    </Button>
                   </div>
-                  <FileText className="size-3.5 shrink-0 text-[#1769AA]" />
-                </button>
-              ))}
+                )
+              })}
             </CardContent>
           </Card>
         </div>
@@ -326,11 +416,34 @@ function ReportExplainerInner() {
                       {new Date(activeAnalysis.createdAt).toLocaleString()}
                     </CardDescription>
                   </div>
-                  <Badge variant="outline" className="text-[11px]">
-                    {activeAnalysis.mode === "GEMINI_LIVE"
-                      ? "Gemini API Live"
-                      : "Offline / Demo Fallback"}
-                  </Badge>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={savedIds[activeAnalysis.id] ? "outline" : "default"}
+                    disabled={savingId === activeAnalysis.id}
+                    onClick={() => void handleSaveAnalysis(activeAnalysis)}
+                    className={
+                      savedIds[activeAnalysis.id]
+                        ? "gap-1.5 border-[#16A6A1]/40 bg-[#E7F6F5] text-xs text-[#0E6F6B] hover:bg-[#E7F6F5]"
+                        : "gap-1.5 bg-[#1769AA] text-xs text-white hover:bg-[#1769AA]/90"
+                    }
+                  >
+                    {savedIds[activeAnalysis.id] ? (
+                      <>
+                        <CheckCircle2 className="size-3.5" />
+                        {language === "hi" ? "सहेजा गया" : "Saved"}
+                      </>
+                    ) : (
+                      <>
+                        <Save className="size-3.5" />
+                        {savingId === activeAnalysis.id
+                          ? t.common.loading
+                          : language === "hi"
+                            ? "सहेजें"
+                            : "Save"}
+                      </>
+                    )}
+                  </Button>
                 </div>
               </CardHeader>
               <CardContent className="space-y-5 pt-5">

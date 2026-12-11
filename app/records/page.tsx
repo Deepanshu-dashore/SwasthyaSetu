@@ -350,7 +350,8 @@ export default function MedicalRecordsPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="rec-title" className="text-xs">
-                  {language === "hi" ? "दस्तावेज़ का शीर्षक" : "Document Title"}
+                  {language === "hi" ? "दस्तावेज़ का शीर्षक" : "Document Title"}{" "}
+                  <span className="text-[#D92D20]">*</span>
                 </Label>
                 <Input
                   id="rec-title"
@@ -363,7 +364,8 @@ export default function MedicalRecordsPage() {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label className="text-xs">
-                    {language === "hi" ? "श्रेणी" : "Category"}
+                    {language === "hi" ? "श्रेणी" : "Category"}{" "}
+                    <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Select
                     value={category}
@@ -387,7 +389,8 @@ export default function MedicalRecordsPage() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="rec-date" className="text-xs">
-                    {language === "hi" ? "दस्तावेज़ तिथि" : "Document Date"}
+                    {language === "hi" ? "दस्तावेज़ तिथि" : "Document Date"}{" "}
+                    <span className="text-[#D92D20]">*</span>
                   </Label>
                   <Input
                     id="rec-date"
@@ -412,7 +415,8 @@ export default function MedicalRecordsPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="rec-ocr" className="text-xs">
-                  {language === "hi" ? "निकाला गया OCR पाठ" : "Extracted OCR Text"}
+                  {language === "hi" ? "निकाला गया OCR पाठ" : "Extracted OCR Text"}{" "}
+                  <span className="text-[#D92D20]">*</span>
                 </Label>
                 <Textarea
                   id="rec-ocr"
@@ -432,7 +436,8 @@ export default function MedicalRecordsPage() {
                 <span className="leading-snug text-foreground">
                   {language === "hi"
                     ? "मैं पुष्टि करता/करती हूँ कि निकाला गया OCR पाठ दस्तावेज़ से मेल खाता है।"
-                    : "I confirm the extracted OCR text matches the document."}
+                    : "I confirm the extracted OCR text matches the document."}{" "}
+                  <span className="text-[#D92D20]">*</span>
                 </span>
               </label>
 

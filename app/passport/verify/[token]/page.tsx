@@ -207,7 +207,7 @@ export default function PassportVerifyPage() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="resp-name" className="text-xs">
-                      Responder Name / Badge ID
+                      Responder Name / Badge ID <span className="text-[#D92D20]">*</span>
                     </Label>
                     <Input
                       id="resp-name"
@@ -216,7 +216,9 @@ export default function PassportVerifyPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Responder Role</Label>
+                    <Label className="text-xs">
+                      Responder Role <span className="text-[#D92D20]">*</span>
+                    </Label>
                     <Select
                       value={responderRole}
                       onValueChange={(v) => {
@@ -246,7 +248,7 @@ export default function PassportVerifyPage() {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <Label htmlFor="resp-pin" className="text-xs">
-                      4-Digit Patient Access PIN
+                      4-Digit Patient Access PIN <span className="text-[#D92D20]">*</span>
                     </Label>
                     {tokenMeta.demoPinHint ? (
                       <span className="rounded bg-[#EEF5FC] px-2 py-0.5 font-mono text-[11px] text-[#1769AA]">

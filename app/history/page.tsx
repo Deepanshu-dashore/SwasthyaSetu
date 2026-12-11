@@ -192,8 +192,8 @@ export default function HealthHistoryPage() {
                 <Input
                   placeholder={
                     language === "hi"
-                      ? "पदार्थ (जैसे, Penicillin / Sulfa)"
-                      : "Substance (e.g., Sulfa)"
+                      ? "पदार्थ * (जैसे, Penicillin / Sulfa)"
+                      : "Substance * (e.g., Sulfa)"
                   }
                   value={newAllergy}
                   onChange={(e) => setNewAllergy(e.target.value)}
@@ -290,7 +290,7 @@ export default function HealthHistoryPage() {
           <CardContent className="space-y-4">
             <form onSubmit={addCondition} className="flex flex-col gap-2 sm:flex-row">
               <Input
-                placeholder="Condition name (e.g., Hypertension)"
+                placeholder="Condition name * (e.g., Hypertension)"
                 value={newCondition}
                 onChange={(e) => setNewCondition(e.target.value)}
                 className="flex-1"
@@ -370,7 +370,7 @@ export default function HealthHistoryPage() {
               <div className="sm:col-span-2">
                 <Label className="sr-only">Medication Name</Label>
                 <Input
-                  placeholder="Medication (e.g., Atorvastatin)"
+                  placeholder="Medication * (e.g., Atorvastatin)"
                   value={newMedName}
                   onChange={(e) => setNewMedName(e.target.value)}
                 />

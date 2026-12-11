@@ -367,28 +367,33 @@ export default function DashboardPage() {
                 : "QR holds a revocable token URL only—no raw medical data embedded."}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col items-center gap-3">
-            <QrCodePreview
-              value={verifyUrl}
-              size={148}
-              disabled={!passportActive}
-            />
-            <div className="w-full space-y-1.5 rounded-lg bg-[#F5F8FC] p-3 text-xs dark:bg-muted/40">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">
-                  {language === "hi" ? "सत्यापन पिन:" : "Responder PIN:"}
-                </span>
-                <span className="font-mono font-semibold">
-                  {passport?.verificationPin || "4829"}
-                </span>
+          <CardContent className="flex flex-1 flex-col justify-between gap-4">
+            <div className="flex flex-1 items-center gap-3.5">
+              <div className="shrink-0">
+                <QrCodePreview
+                  value={verifyUrl}
+                  size={132}
+                  disabled={!passportActive}
+                />
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">
-                  {language === "hi" ? "आपातकालीन संपर्क:" : "Primary Contact:"}
-                </span>
-                <span className="font-medium">
-                  {profile?.contacts.find((c) => c.isPrimary)?.name || "Priya Sharma"}
-                </span>
+              <div className="flex min-h-[132px] min-w-0 flex-1 flex-col items-center justify-center gap-2.5 rounded-lg bg-[#F5F8FC] px-3 py-3 text-center text-xs dark:bg-muted/40">
+                <div className="w-full">
+                  <p className="text-[11px] text-muted-foreground">
+                    {language === "hi" ? "सत्यापन पिन" : "Responder PIN"}
+                  </p>
+                  <p className="font-mono text-sm font-bold tracking-wider text-foreground">
+                    {passport?.verificationPin || "4829"}
+                  </p>
+                </div>
+                <div className="h-px w-full bg-border/70" />
+                <div className="w-full min-w-0">
+                  <p className="text-[11px] text-muted-foreground">
+                    {language === "hi" ? "आपातकालीन संपर्क" : "Primary Contact"}
+                  </p>
+                  <p className="truncate font-semibold text-foreground">
+                    {profile?.contacts.find((c) => c.isPrimary)?.name || "Priya Sharma"}
+                  </p>
+                </div>
               </div>
             </div>
             <div className="grid w-full grid-cols-2 gap-2">

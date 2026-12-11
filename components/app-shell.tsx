@@ -107,6 +107,12 @@ export function AppShell({
       label: t.nav.emergencyAssistance,
       items: [
         {
+          title: t.nav.emergencySos,
+          href: "/emergency/sos",
+          icon: Siren,
+          badge: "SOS",
+        },
+        {
           title: t.nav.bloodRequest,
           href: "/emergency/request",
           icon: Droplets,
@@ -174,7 +180,7 @@ export function AppShell({
                   tooltip={t.nav.dashboard}
                   className={cn(
                     isActive("/dashboard") &&
-                      "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
+                    "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
                   )}
                 >
                   <LayoutDashboard className="size-4" />
@@ -201,7 +207,7 @@ export function AppShell({
                           tooltip={item.title}
                           className={cn(
                             active &&
-                              "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
+                            "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
                           )}
                         >
                           <item.icon className="size-4" />
@@ -237,7 +243,7 @@ export function AppShell({
                     tooltip={t.nav.appointments}
                     className={cn(
                       isActive("/appointments") &&
-                        "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
+                      "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
                     )}
                   >
                     <CalendarClock className="size-4" />
@@ -254,7 +260,7 @@ export function AppShell({
                     tooltip={t.nav.projectOverview}
                     className={cn(
                       isActive("/project-overview") &&
-                        "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
+                      "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
                     )}
                   >
                     <BookOpen className="size-4" />
@@ -284,7 +290,7 @@ export function AppShell({
                         tooltip={item.title}
                         className={cn(
                           active &&
-                            "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
+                          "bg-[#1769AA] text-white hover:bg-[#1769AA]/90 hover:text-white"
                         )}
                       >
                         <item.icon className="size-4" />
@@ -389,10 +395,18 @@ export function AppShell({
 
             <Link
               href="/emergency/request"
+              className="hidden items-center gap-1.5 rounded-lg border border-[#D92D20]/30 bg-[#D92D20]/5 px-2.5 py-1.5 text-xs font-medium text-[#D92D20] transition-colors hover:bg-[#D92D20]/10 md:inline-flex"
+            >
+              <Droplets className="size-3.5" />
+              <span>{t.common.requestBlood}</span>
+            </Link>
+
+            <Link
+              href="/emergency/sos"
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#D92D20] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B42318]"
             >
               <Siren className="size-3.5" />
-              <span className="hidden sm:inline">{t.common.requestBlood}</span>
+              <span>{t.common.sosButton}</span>
             </Link>
           </div>
         </header>
@@ -420,7 +434,7 @@ export function AppShell({
             { href: "/records", icon: FileText, label: t.nav.medicalRecords },
             { href: "/passport", icon: QrCode, label: "QR" },
             { href: "/assistant/reports", icon: Activity, label: "AI" },
-            { href: "/emergency/request", icon: Siren, label: "SOS" },
+            { href: "/emergency/sos", icon: Siren, label: "SOS" },
           ].map((item) => {
             const active = isActive(item.href)
             return (

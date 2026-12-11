@@ -61,7 +61,7 @@ export function QrCodePreview({
       width={size}
       height={size}
       unoptimized
-      className="block rounded-lg border border-border bg-white"
+      className="rounded-lg border border-border bg-white p-1"
     />
   )
 }

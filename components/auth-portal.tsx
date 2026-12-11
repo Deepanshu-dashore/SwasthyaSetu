@@ -407,7 +407,7 @@ function AuthPortalInner({
                   <form onSubmit={handleSignIn} className="space-y-3.5">
                     <div className="space-y-1.5">
                       <Label htmlFor="login-email" className="text-xs">
-                        Email Address
+                        Email Address <span className="text-[#D92D20]">*</span>
                       </Label>
                       <Input
                         id="login-email"
@@ -419,7 +419,7 @@ function AuthPortalInner({
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="login-password" className="text-xs">
-                        Password
+                        Password <span className="text-[#D92D20]">*</span>
                       </Label>
                       <Input
                         id="login-password"
@@ -468,7 +468,7 @@ function AuthPortalInner({
                   <form onSubmit={handleRegister} className="space-y-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="reg-name" className="text-xs">
-                        Full Name
+                        Full Name <span className="text-[#D92D20]">*</span>
                       </Label>
                       <Input
                         id="reg-name"
@@ -481,7 +481,7 @@ function AuthPortalInner({
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div className="space-y-1.5">
                         <Label htmlFor="reg-email" className="text-xs">
-                          Email
+                          Email <span className="text-[#D92D20]">*</span>
                         </Label>
                         <Input
                           id="reg-email"
@@ -493,7 +493,9 @@ function AuthPortalInner({
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-xs">Blood Group</Label>
+                        <Label className="text-xs">
+                          Blood Group <span className="text-[#D92D20]">*</span>
+                        </Label>
                         <Select
                           value={regBloodGroup}
                           onValueChange={(v) => {
@@ -517,7 +519,7 @@ function AuthPortalInner({
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="reg-pass" className="text-xs">
-                        Password (min 6 chars)
+                        Password (min 6 chars) <span className="text-[#D92D20]">*</span>
                       </Label>
                       <Input
                         id="reg-pass"
@@ -559,7 +561,7 @@ function AuthPortalInner({
             <CardContent className="space-y-2.5">
               <form onSubmit={handleResponderVerify} className="flex flex-col gap-2 sm:flex-row">
                 <Input
-                  placeholder="Enter QR token (e.g., sws_demo_passport_v1_...)"
+                  placeholder="Enter QR token * (e.g., sws_demo_passport_v1_...)"
                   value={responderTokenInput}
                   onChange={(e) => setResponderTokenInput(e.target.value)}
                   className="font-mono text-xs"
