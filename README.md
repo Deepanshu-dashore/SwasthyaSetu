@@ -29,4 +29,5 @@ V2 - Unnecessary texts - fbc24e4ea8bca9db74cda9468ccd1e090cea3acd
 
 V3 - Remo UI texts - 13b79b382415f3e5baf2935437aa8776f59697d3
 
+V3 - astrick(*), qr ui, added SOS, save buttons - 0478ce74d16cd50d5c67bc0b64546b66c7d30cd5 
 
